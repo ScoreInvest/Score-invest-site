@@ -258,7 +258,7 @@ nav {
             rgb(6 17 11 / 82%) 40%,
             rgb(6 17 11 / 32%) 100%
         ),
-        url("img/imagem-home-site.jpeg") center / cover no-repeat;
+        url("../img/imagem-home-site.jpeg") center / cover no-repeat;
     color: #ffffff;
 }
 
@@ -407,25 +407,25 @@ h2 {
 .card-dados {
     background-image:
         linear-gradient(rgb(5 13 8 / 64%), rgb(5 13 8 / 96%)),
-        url("img/precos.jpg");
+        url("../img/precos.jpg");
 }
 
 .card-indicadores {
     background-image:
         linear-gradient(rgb(5 13 8 / 64%), rgb(5 13 8 / 96%)),
-        url("img/medias-moveis.png");
+        url("../img/medias-moveis.png");
 }
 
 .card-tendencias {
     background-image:
         linear-gradient(rgb(5 13 8 / 64%), rgb(5 13 8 / 96%)),
-        url("img/prazo-trade.jpg");
+        url("../img/prazo-trade.jpg");
 }
 
 .card-cruzamentos {
     background-image:
         linear-gradient(rgb(5 13 8 / 64%), rgb(5 13 8 / 96%)),
-        url("img/goldendeath-cross.webp");
+        url("../img/goldendeath-cross.webp");
 }
 
 .tag {

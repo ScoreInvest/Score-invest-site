@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScoreInvest - Ativos</title>
+
+    <!-- CSS compartilhado -->
+    <link rel="stylesheet" href="../shared/style.css">
+
+    <!-- CSS específico da página -->
+    <link rel="stylesheet" href="ativos.css">
+</head>
+
+<body>
+
+    <header class="topo">
+
+        <div class="logo">
+            <img src="../img/logo-scoreinvest.png" alt="Logo ScoreInvest">
+            <h2>Score<span>Invest</span></h2>
+        </div>
+
+        <div class="usuario">
+            <span>Analista Financeiro</span>
+
+            <div class="perfil-container">
+                <button type="button" class="perfil-icone" id="botaoPerfil"
+                    aria-label="Abrir menu do perfil"
+                    aria-expanded="false"
+                    aria-controls="menuPerfil">
+                    C
+                </button>
+
+                <div class="menu-perfil" id="menuPerfil" hidden>
+
+                    <button type="button" class="opcao-perfil"
+                        id="botaoCodigoCliente"
+                        aria-expanded="false"
+                        aria-controls="formularioCliente">
+
+                        <span class="opcao-icone">▤</span>
+                        Código do cliente
+                        <span class="seta-menu">›</span>
+                    </button>
+
+                    <form class="formulario-cliente" id="formularioCliente" hidden>
+
+                        <label for="codigoCliente">Código do cliente</label>
+
+                        <input type="text" id="codigoCliente"
+                            placeholder="Digite o código"
+                            autocomplete="off" required>
+
+                        <button type="submit" class="botao-acessar">
+                            Acessar dashboard
+                        </button>
+
+                    </form>
+
+                    <a href="../configuracoes/index.html" class="opcao-perfil">
+                        <span class="opcao-icone">⚙</span>
+                        Configurações
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <div class="estrutura">
+
+        <aside class="sidebar">
+
+            <nav>
+
+                <a href="../dashboard/dashboard.html" class="menu-item" data-pagina="dashboard">
+                    <span class="menu-icone">▦</span>
+                    Análise de Ativos
+                </a>
+
+                <a href="../ativos/ativos.html" class="menu-item ativo" data-pagina="watchlist">
+                    <span class="menu-icone">↗</span>
+                    Ativos
+                </a>
+
+                <a href="../carteira/carteira.html" class="menu-item" data-pagina="carteira">
+                    <span class="menu-icone">▤</span>
+                    Carteira
+                </a>
+
+                <a href="../relatorios/relatorios.html" class="menu-item" data-pagina="relatorios">
+                    <span class="menu-icone">▥</span>
+                    Relatórios
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="conteudo">
+
+            <section class="watchlist">
+
+                <h3>Watchlist de Ativos</h3>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Ativo</th>
+                            <th>Variação</th>
+                            <th>Data</th>
+                            <th>Abertura</th>
+                            <th>Fechamento</th>
+                            <th>Máximo</th>
+                            <th>Mínimo</th>
+                            <th>Volume</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>ENEV3</td>
+                            <td class="positivo">+5,18%</td>
+                            <td>30/12/2020</td>
+                            <td>R$ 59,33</td>
+                            <td>R$ 62,10</td>
+                            <td>R$ 63,06</td>
+                            <td>R$ 59,13</td>
+                            <td>766.884.400</td>
+                        </tr>
+
+                        <tr>
+                            <td>LCAM3</td>
+                            <td class="positivo">+3,39%</td>
+                            <td>30/12/2020</td>
+                            <td>R$ 28,28</td>
+                            <td>R$ 29,31</td>
+                            <td>R$ 29,55</td>
+                            <td>R$ 28,28</td>
+                            <td>428.261.100</td>
+                        </tr>
+
+                        <tr>
+                            <td>CPLE6</td>
+                            <td class="positivo">+3,00%</td>
+                            <td>30/12/2020</td>
+                            <td>R$ 67,50</td>
+                            <td>R$ 68,95</td>
+                            <td>R$ 69,29</td>
+                            <td>R$ 67,36</td>
+                            <td>350.478.000</td>
+                        </tr>
+
+                        <tr>
+                            <td>RENT3</td>
+                            <td class="positivo">+2,82%</td>
+                            <td>30/12/2020</td>
+                            <td>R$ 44,18</td>
+                            <td>R$ 44,94</td>
+                            <td>R$ 45,10</td>
+                            <td>R$ 43,51</td>
+                            <td>9.870.300</td>
+                        </tr>
+
+                        <tr>
+                            <td>NTCO3</td>
+                            <td class="positivo">+1,08%</td>
+                            <td>30/12/2020</td>
+                            <td>R$ 51,92</td>
+                            <td>R$ 52,50</td>
+                            <td>R$ 53,27</td>
+                            <td>R$ 51,89</td>
+                            <td>362.646.000</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript específico da página -->
+    <script src="ativos.js" defer></script>
+
+</body>
+</html>
