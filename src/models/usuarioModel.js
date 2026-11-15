@@ -63,8 +63,29 @@ function autenticar(email) {
     return database.executar(instrucaoSql);
 }
 
+function buscarPermissoes(idUsuario) {
+    const id = Number(idUsuario);
+
+    if (!Number.isSafeInteger(id) || id <= 0) {
+        return Promise.reject(new Error("ID de usuário inválido."));
+    }
+
+    const instrucaoSql = `
+        SELECT DISTINCT p.name_permission
+        FROM userr u
+        JOIN role_permissions rp
+            ON rp.id_role_fk = u.fk_role
+        JOIN permissions p
+            ON p.id_permission = rp.id_permission_fk
+        WHERE u.id = ${id};
+    `;
+
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     autenticar,
     cadastrar,
-    buscarEmpresa
+    buscarEmpresa,
+    buscarPermissoes
 };

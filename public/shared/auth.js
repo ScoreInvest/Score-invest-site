@@ -1,0 +1,75 @@
+(function () {
+    function obterPermissoes() {
+        try {
+            const permissoes = JSON.parse(
+                localStorage.getItem("PERMISSOES_USUARIO") || "[]"
+            );
+
+            return Array.isArray(permissoes)
+                ? permissoes.filter(item => typeof item === "string")
+                : [];
+        } catch {
+            return [];
+        }
+    }
+
+    const permissoes = obterPermissoes();
+
+    function temPermissao(permissao) {
+        return permissoes.includes(permissao);
+    }
+
+    function sair() {
+        [
+            "ID_USUARIO",
+            "NOME_USUARIO",
+            "EMAIL_USUARIO",
+            "EMPRESA_ID",
+            "ROLE_USUARIO",
+            "PERMISSOES_USUARIO"
+        ].forEach(function (chave) {
+            localStorage.removeItem(chave);
+        });
+
+        window.location.replace("/login/login.html");
+    }
+
+    window.auth = {
+        temPermissao,
+        sair
+    };
+
+    if (!localStorage.getItem("ID_USUARIO")) {
+        window.location.replace("/login/login.html");
+        return;
+    }
+
+    const exigidas = (document.body.dataset.permissoes || "")
+        .split(",")
+        .map(item => item.trim())
+        .filter(Boolean);
+
+    if (
+        exigidas.length > 0 &&
+        !exigidas.some(temPermissao)
+    ) {
+        alert("Seu perfil não tem acesso a esta página.");
+        window.location.replace("/index/index.html");
+        return;
+    }
+
+    document.querySelectorAll("[data-permissao]").forEach(function (elemento) {
+        if (!temPermissao(elemento.dataset.permissao)) {
+            elemento.remove();
+        }
+    });
+
+    document.querySelectorAll("[data-nome-usuario]").forEach(function (elemento) {
+        elemento.textContent =
+            localStorage.getItem("NOME_USUARIO") || "";
+    });
+
+    document.querySelectorAll("[data-sair]").forEach(function (botao) {
+        botao.addEventListener("click", sair);
+    });
+})();

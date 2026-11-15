@@ -9,6 +9,13 @@ var mySqlConfig = {
     port: process.env.DB_PORT
 };
 
+console.log("CONFIGURAÇÃO DO BANCO:", {
+    host: mySqlConfig.host,
+    port: mySqlConfig.port,
+    database: mySqlConfig.database,
+    user: mySqlConfig.user,
+    senhaDefinida: Boolean(mySqlConfig.password)
+});
 function executar(instrucao) {
 
     if (process.env.AMBIENTE_PROCESSO !== "producao" && process.env.AMBIENTE_PROCESSO !== "desenvolvimento") {
@@ -32,6 +39,8 @@ function executar(instrucao) {
         });
     });
 }
+
+
 
 module.exports = {
     executar

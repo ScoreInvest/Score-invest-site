@@ -12,6 +12,8 @@
 
     <!-- CSS específico da página -->
     <link rel="stylesheet" href="ativos.css">
+
+    <script src="../shared/auth.js" defer></script>
 </head>
 
 <body>
@@ -105,89 +107,35 @@
 
             <section class="watchlist">
 
-                <h3>Watchlist de Ativos</h3>
+                <h3>Watchlist de oportunidades</h3>
 
-                <table>
+<p>
+    Cruzamento mais recente por ativo nos últimos 5 pregões
+    disponíveis na base. Preços referentes à data do sinal.
+</p>
 
-                    <thead>
-                        <tr>
-                            <th>Ativo</th>
-                            <th>Variação</th>
-                            <th>Data</th>
-                            <th>Abertura</th>
-                            <th>Fechamento</th>
-                            <th>Máximo</th>
-                            <th>Mínimo</th>
-                            <th>Volume</th>
-                        </tr>
-                    </thead>
+<p id="statusWatchlist" role="status">
+    Carregando ativos...
+</p>
 
-                    <tbody>
+<table>
+    <thead>
+        <tr>
+            <th>Ativo</th>
+            <th>Data do sinal</th>
+            <th>Abertura</th>
+            <th>Fechamento</th>
+            <th>Máximo</th>
+            <th>Mínimo</th>
+            <th>Volume</th>
+            <th>MM7</th>
+            <th>MM21</th>
+            <th>Sinal</th>
+        </tr>
+    </thead>
 
-                        <tr>
-                            <td>ENEV3</td>
-                            <td class="positivo">+5,18%</td>
-                            <td>30/12/2020</td>
-                            <td>R$ 59,33</td>
-                            <td>R$ 62,10</td>
-                            <td>R$ 63,06</td>
-                            <td>R$ 59,13</td>
-                            <td>766.884.400</td>
-                        </tr>
-
-                        <tr>
-                            <td>LCAM3</td>
-                            <td class="positivo">+3,39%</td>
-                            <td>30/12/2020</td>
-                            <td>R$ 28,28</td>
-                            <td>R$ 29,31</td>
-                            <td>R$ 29,55</td>
-                            <td>R$ 28,28</td>
-                            <td>428.261.100</td>
-                        </tr>
-
-                        <tr>
-                            <td>CPLE6</td>
-                            <td class="positivo">+3,00%</td>
-                            <td>30/12/2020</td>
-                            <td>R$ 67,50</td>
-                            <td>R$ 68,95</td>
-                            <td>R$ 69,29</td>
-                            <td>R$ 67,36</td>
-                            <td>350.478.000</td>
-                        </tr>
-
-                        <tr>
-                            <td>RENT3</td>
-                            <td class="positivo">+2,82%</td>
-                            <td>30/12/2020</td>
-                            <td>R$ 44,18</td>
-                            <td>R$ 44,94</td>
-                            <td>R$ 45,10</td>
-                            <td>R$ 43,51</td>
-                            <td>9.870.300</td>
-                        </tr>
-
-                        <tr>
-                            <td>NTCO3</td>
-                            <td class="positivo">+1,08%</td>
-                            <td>30/12/2020</td>
-                            <td>R$ 51,92</td>
-                            <td>R$ 52,50</td>
-                            <td>R$ 53,27</td>
-                            <td>R$ 51,89</td>
-                            <td>362.646.000</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </section>
-
-        </main>
-
-    </div>
+    <tbody id="listaWatchlist"></tbody>
+</table>
 
     <!-- JavaScript específico da página -->
     <script src="ativos.js" defer></script>

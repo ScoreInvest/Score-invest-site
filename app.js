@@ -23,6 +23,7 @@ var app = express();
 
 var indexRouter = require("./src/routes/index");
 var usuarioRouter = require("./src/routes/usuarios");
+var ativosRouter = require("./src/routes/ativos");
 
 app.use(cors());
 app.use(express.json());
@@ -31,6 +32,7 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
+app.use("/ativos", ativosRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`
