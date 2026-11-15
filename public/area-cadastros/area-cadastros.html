@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastros — ScoreInvest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="icon" href="../img/logo-scoreinvest.png">
+
+    <link rel="stylesheet" href="../shared/cadastros.css">
+
+    <script src="../theme.js"></script>
+</head>
+
+<body>
+
+    <div class="area">
+
+        <aside class="side" aria-label="Cadastros">
+            <a href="../index/index.html" class="logo">
+                <img src="../img/logo-scoreinvest.png" alt="">
+                <span>Score<b>Invest</b></span>
+            </a>
+
+            <button type="button" class="ativo" data-painel="painel-inicio">Início</button>
+            <button type="button" data-painel="painel-empresa">Empresa</button>
+            <button type="button" data-painel="painel-funcionario">Funcionário</button>
+            <button type="button" data-painel="painel-carteira">Carteira</button>
+            <a href="../dashboard/dashboard.html" class="link-dash">Ir para a dashboard</a>
+
+            <button type="button" id="themeToggle" class="theme-switch"
+                role="switch" aria-checked="true"
+                aria-label="Modo escuro" title="Mudar para modo claro">
+
+                <span class="thumb">
+
+                    <svg class="icon-moon" viewBox="0 0 24 24"
+                        fill="currentColor" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                    </svg>
+
+                    <svg class="icon-sun" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                    </svg>
+
+                </span>
+            </button>
+        </aside>
+
+        <main class="conteudo">
+
+            <!-- Início -->
+            <section class="painel ativo" id="painel-inicio">
+                <h1>Bem-vindo ao ScoreInvest</h1>
+                <p class="sub">Aqui você cadastra o que o sistema precisa para funcionar. Siga a ordem abaixo e depois acompanhe tudo na dashboard.</p>
+
+                <ol class="passos">
+                    <li>
+                        <div>
+                            <h3>Empresa</h3>
+                            <p>O master cadastra a empresa com nome, CNPJ e e-mail.</p>
+                        </div>
+                        <button type="button" class="link-painel" data-painel="painel-empresa">Cadastrar</button>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Funcionário</h3>
+                            <p>O dono da empresa cadastra quem vai usar o sistema e define o cargo de cada um.</p>
+                        </div>
+                        <button type="button" class="link-painel" data-painel="painel-funcionario">Cadastrar</button>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Carteira</h3>
+                            <p>Cadastre a carteira com o ticker, o código e os responsáveis pela compra e pela venda.</p>
+                        </div>
+                        <button type="button" class="link-painel" data-painel="painel-carteira">Cadastrar</button>
+                    </li>
+                </ol>
+
+                <a class="btn-primary-cadastro-login" href="../dashboard/dashboard.html">Ir para a dashboard</a>
+            </section>
+
+            <!-- Empresa -->
+            <section class="painel" id="painel-empresa">
+                <h1>Cadastrar empresa</h1>
+                <p class="sub">Informe os dados da empresa para cadastrá-la.</p>
+
+                <form id="form-empresa">
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="ipt_nome_empresa">Nome da empresa</label>
+                            <input type="text" id="ipt_nome_empresa" required placeholder="Sua empresa" maxlength="100">
+                        </div>
+
+                        <div class="field">
+                            <label for="ipt_cnpj">CNPJ</label>
+                            <input type="text" id="ipt_cnpj" required pattern="\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}" title="Informe o CNPJ completo: 00.000.000/0000-00" placeholder="00.000.000/0000-00"
+                                inputmode="numeric" maxlength="18">
+                        </div>
+
+                        <div class="field full">
+                            <label for="ipt_email_empresa">E-mail da empresa</label>
+                            <input type="email" id="ipt_email_empresa" required placeholder="contato@empresa.com" maxlength="100">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn-primary-cadastro-login">Cadastrar empresa</button>
+                </form>
+            </section>
+
+            <!-- Funcionário -->
+            <section class="painel" id="painel-funcionario">
+                <h1>Cadastrar funcionário</h1>
+                <p class="sub">Informe os dados do funcionário para cadastrá-lo.</p>
+
+                <form id="form-funcionario">
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="ipt_nome_funcionario">Nome</label>
+                            <input type="text" id="ipt_nome_funcionario" required placeholder="Nome completo" maxlength="50">
+                        </div>
+
+                        <div class="field">
+                            <label for="ipt_email_funcionario">E-mail</label>
+                            <input type="email" id="ipt_email_funcionario" required placeholder="funcionario@empresa.com" maxlength="100">
+                        </div>
+
+                        <div class="field">
+                            <label for="ipt_senha_funcionario">Senha</label>
+                            <input type="password" id="ipt_senha_funcionario" required minlength="6" title="A senha precisa ter pelo menos 6 caracteres" placeholder="Crie uma senha"
+                                autocomplete="new-password">
+                        </div>
+
+                        <div class="field">
+                            <label for="slt_cargo">Cargo</label>
+                            <select id="slt_cargo" required>
+                                <option value="">Selecione o cargo</option>
+                                <!-- Troque pelos cargos da tabela role (value = id_role) -->
+                                <option value="2">Analista</option>
+                                <option value="3">Funcionário</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn-primary-cadastro-login">Cadastrar funcionário</button>
+                </form>
+            </section>
+
+            <!-- Carteira -->
+            <section class="painel" id="painel-carteira">
+                <h1>Cadastrar carteira</h1>
+                <p class="sub">Informe os dados da carteira para cadastrá-la.</p>
+
+                <form id="form-carteira">
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="ipt_ticker">Ticker</label>
+                            <input type="text" id="ipt_ticker" required placeholder="Ex.: PETR4">
+                        </div>
+
+                        <div class="field">
+                            <label for="ipt_codigo_carteira">Código da carteira</label>
+                            <input type="text" id="ipt_codigo_carteira" required placeholder="Código da carteira">
+                        </div>
+
+                        <div class="field">
+                            <label for="ipt_responsavel_venda">Responsável pela venda</label>
+                            <input type="text" id="ipt_responsavel_venda" required placeholder="Nome do responsável">
+                        </div>
+
+                        <div class="field">
+                            <label for="ipt_responsavel_compra">Responsável pela compra</label>
+                            <input type="text" id="ipt_responsavel_compra" required placeholder="Nome do responsável">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn-primary-cadastro-login">Cadastrar carteira</button>
+                </form>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        // Troca de painel pelo menu lateral e pelos botões "Cadastrar"
+        function abrirPainel(id) {
+            document.querySelectorAll(".painel").forEach(function (p) {
+                p.classList.toggle("ativo", p.id === id);
+            });
+
+            document.querySelectorAll(".side button[data-painel]").forEach(function (b) {
+                b.classList.toggle("ativo", b.dataset.painel === id);
+            });
+        }
+
+        document.querySelectorAll("[data-painel]").forEach(function (botao) {
+            botao.addEventListener("click", function () {
+                abrirPainel(botao.dataset.painel);
+            });
+        });
+
+        const campoCnpj = document.getElementById("ipt_cnpj");
+
+        campoCnpj.addEventListener("input", function () {
+            const n = campoCnpj.value.replace(/\D/g, "");
+
+            let mascara = n.slice(0, 2);
+            if (n.length > 2) mascara += "." + n.slice(2, 5);
+            if (n.length > 5) mascara += "." + n.slice(5, 8);
+            if (n.length > 8) mascara += "/" + n.slice(8, 12);
+            if (n.length > 12) mascara += "-" + n.slice(12, 14);
+
+            campoCnpj.value = mascara;
+        });
+
+        // Envio dos dados, no momento apenas valores do console
+        document.querySelectorAll("form").forEach(function (form) {
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                const valores = Array.from(form.querySelectorAll("input, select"))
+                    .map(function (campo) { return campo.value; });
+
+                console.log(form.id, valores);
+            });
+        });
+    </script>
+
+</body>
+</html>
