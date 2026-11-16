@@ -32,7 +32,7 @@
             <button type="button" class="ativo" data-painel="painel-inicio">Início</button>
             <button type="button" data-painel="painel-empresa">Empresa</button>
             <button type="button" data-painel="painel-funcionario">Funcionário</button>
-            <button type="button" data-painel="painel-carteira">Carteira</button>
+            <button type="button" data-painel="painel-ativo">Ativo</button>
             <a href="../dashboard/dashboard.html" class="link-dash">Ir para a dashboard</a>
 
             <button type="button" id="themeToggle" class="theme-switch"
@@ -83,10 +83,10 @@
                     </li>
                     <li>
                         <div>
-                            <h3>Carteira</h3>
-                            <p>Cadastre a carteira com o ticker, o código e os responsáveis pela compra e pela venda.</p>
+                            <h3>Ativo</h3>
+                            <p>Cadastre o ativo com o ticker, o código e os responsáveis pela compra e pela venda.</p>
                         </div>
-                        <button type="button" class="link-painel" data-painel="painel-carteira">Cadastrar</button>
+                        <button type="button" class="link-painel" data-painel="painel-ativo">Cadastrar</button>
                     </li>
                 </ol>
 
@@ -163,12 +163,12 @@
                 </form>
             </section>
 
-            <!-- Carteira -->
-            <section class="painel" id="painel-carteira">
-                <h1>Cadastrar carteira</h1>
-                <p class="sub">Informe os dados da carteira para cadastrá-la.</p>
+            <!-- Ativo -->
+            <section class="painel" id="painel-ativo">
+                <h1>Cadastrar ativo</h1>
+                <p class="sub">Informe os dados do ativo para cadastrá-lo.</p>
 
-                <form id="form-carteira">
+                <form id="form-ativo">
                     <div class="form-grid">
 
                         <div class="field">
@@ -177,8 +177,8 @@
                         </div>
 
                         <div class="field">
-                            <label for="ipt_codigo_carteira">Código da carteira</label>
-                            <input type="text" id="ipt_codigo_carteira" required placeholder="Código da carteira">
+                            <label for="ipt_codigo_ativo">Código do ativo</label>
+                            <input type="text" id="ipt_codigo_ativo" required placeholder="Código do ativo">
                         </div>
 
                         <div class="field">
@@ -193,7 +193,7 @@
 
                     </div>
 
-                    <button type="submit" class="btn-primary-cadastro-login">Cadastrar carteira</button>
+                    <button type="submit" class="btn-primary-cadastro-login">Cadastrar ativo</button>
                 </form>
             </section>
 
