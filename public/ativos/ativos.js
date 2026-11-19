@@ -163,9 +163,17 @@ async function carregarWatchlist() {
     }
 }
 
-if (
-    window.auth &&
-    window.auth.temPermissao("VIEW_MARKET_DATA")
-) {
+console.log("Auth:", window.auth);
+
+if (window.auth && window.auth.temPermissao("VIEW_MARKET_DATA")) {
+    console.log("Permissão concedida. Carregando Watchlist...");
     carregarWatchlist();
+} else {
+    console.error("Usuário sem permissão VIEW_MARKET_DATA");
+
+    const status = document.getElementById("statusWatchlist");
+
+    if (status) {
+        status.textContent = "Acesso não autorizado para visualizar os ativos.";
+    }
 }
