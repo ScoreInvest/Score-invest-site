@@ -1,116 +1,90 @@
-const usuarioModel = require("../models/usuarioModel");
-const bcrypt = require("bcrypt");
+var usuarioModel = require("../models/usuarioModel");
+var bcrypt = require("bcrypt");
 
-async function autenticar(req, res) {
-    const email = req.body.emailServer;
-    const senha = req.body.senhaServer;
+function autenticar(req, res) {
+    var email = req.body.emailServer;
+    var senha = req.body.senhaServer;
 
-    if (typeof email !== "string" || !email.trim()) {
-        return res.status(400).json({
-            mensagem: "Informe seu e-mail."
-        });
+    if (email == undefined || senha == undefined) {
+        res.status(400).send("Preencha e-mail e senha!");
+        return;
     }
 
-    if (typeof senha !== "string" || !senha.trim()) {
-        return res.status(400).json({
-            mensagem: "Informe sua senha."
-        });
-    }
+    usuarioModel.autenticar(email)
+        .then(function (resultado) {
+            if (resultado.length == 0) {
+                res.status(403).send("Email e/ou senha inválido(s)");
+                return;
+            }
 
-    try {
-        const resultado = await usuarioModel.autenticar(email.trim());
+            var usuario = resultado[0];
 
-        if (resultado.length === 0) {
-            return res.status(401).json({
-                mensagem: "E-mail ou senha inválidos."
+            bcrypt.compare(senha, usuario.senha_hash).then(function (senhaCorreta) {
+                if (!senhaCorreta) {
+                    res.status(403).send("Email e/ou senha inválido(s)");
+                    return;
+                }
+
+                if (usuario.ativo == 0) {
+                    res.status(403).send("Usuário inativo");
+                    return;
+                }
+
+                usuarioModel.buscarPermissoes(usuario.id).then(function (resultadoPermissoes) {
+                    var permissoes = [];
+                    for (var i = 0; i < resultadoPermissoes.length; i++) {
+                        permissoes.push(resultadoPermissoes[i].codigo);
+                    }
+
+                    res.json({
+                        id: usuario.id,
+                        nome: usuario.nome,
+                        email: usuario.email,
+                        empresaId: usuario.empresaId,
+                        role: usuario.role,
+                        permissoes: permissoes
+                    });
+                });
             });
-        }
-
-        const usuario = resultado[0];
-
-        const senhaCorreta = await bcrypt.compare(
-            senha,
-            usuario.password_hash
-        );
-
-        if (!senhaCorreta) {
-            return res.status(401).json({
-                mensagem: "E-mail ou senha inválidos."
-            });
-        }
-
-        const resultadoPermissoes = await usuarioModel.buscarPermissoes(
-            usuario.id
-        );
-
-        const permissoes = resultadoPermissoes.map(function (linha) {
-            return linha.name_permission;
+        })
+        .catch(function (erro) {
+            console.log(erro);
+            res.status(500).json(erro.sqlMessage);
         });
-
-        return res.status(200).json({
-            id: usuario.id,
-            nome: usuario.userr_name,
-            email: usuario.email,
-            empresaId: usuario.fk_empresa,
-            role: usuario.name_role,
-            permissoes
-        });
-    } catch (erro) {
-        console.error("Erro ao autenticar:", erro);
-
-        return res.status(500).json({
-            mensagem: "Erro interno ao realizar o login."
-        });
-    }
 }
 
-async function cadastrar(req, res) {
-    const nome = req.body.nomeServer;
-    const email = req.body.emailServer;
-    const senha = req.body.senhaServer;
-    const empresa = req.body.empresaServer;
+function cadastrar(req, res) {
+    var nome = req.body.nomeServer;
+    var email = req.body.emailServer;
+    var senha = req.body.senhaServer;
+    var empresa = req.body.empresaServer;
 
-    if (typeof nome !== "string" || !nome.trim()) {
-        return res.status(400).send("Informe seu nome.");
+    if (nome == undefined || email == undefined || senha == undefined || empresa == undefined) {
+        res.status(400).send("Preencha todos os campos!");
+        return;
     }
 
-    if (typeof email !== "string" || !email.trim()) {
-        return res.status(400).send("Informe seu e-mail.");
-    }
+    usuarioModel.buscarEmpresa(empresa)
+        .then(function (resultadoEmpresa) {
+            if (resultadoEmpresa.length == 0) {
+                res.status(404).send("Empresa não encontrada");
+                return;
+            }
 
-    if (typeof senha !== "string" || !senha.trim()) {
-        return res.status(400).send("Informe sua senha.");
-    }
+            var idEmpresa = resultadoEmpresa[0].id_empresa;
 
-    if (typeof empresa !== "string" || !empresa.trim()) {
-        return res.status(400).send("Informe sua empresa.");
-    }
-
-    try {
-        const empresas = await usuarioModel.buscarEmpresa(empresa.trim());
-
-        if (empresas.length === 0) {
-            return res.status(400).send("Empresa não encontrada!");
-        }
-
-        const fkEmpresa = empresas[0].id_enterprise;
-        const senhaHash = await bcrypt.hash(senha, 10);
-
-        const resultado = await usuarioModel.cadastrar(
-            nome.trim(),
-            email.trim(),
-            senhaHash,
-            fkEmpresa
-        );
-
-        return res.status(201).json(resultado);
-    } catch (erro) {
-        console.error("Erro ao cadastrar:", erro);
-
-        return res.status(500).json({
-            mensagem: "Erro interno ao realizar o cadastro."
+            // Guarda só o hash da senha, nunca a senha
+            bcrypt.hash(senha, 10).then(function (senhaHash) {
+                usuarioModel.cadastrar(nome, email, senhaHash, idEmpresa)
+                    .then(function (resultado) {
+                        res.json(resultado);
+                    });
+            });
+        })
+        .catch(function (erro) {
+            console.log(erro);
+            res.status(500).json(erro.sqlMessage);
         });
-    }
 }
 
 module.exports = {
