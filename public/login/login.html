@@ -7,28 +7,22 @@
 
     <title>Entrar — ScoreInvest</title>
 
-    <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- CSS -->
     <link rel="stylesheet" href="../index/index.css">
     <link rel="stylesheet" href="../shared/styleAuth.css">
 
-    <!-- Ícone -->
     <link rel="icon" href="../img/logo-scoreinvest.png">
 
-    <!-- Tema -->
     <script src="../theme.js"></script>
 </head>
 
 <body id="body-cadastro-login">
 
-    <!-- CABEÇALHO -->
     <header>
         <nav aria-label="Menu principal">
 
@@ -44,14 +38,12 @@
 
                     <span class="thumb">
 
-                        <!-- Ícone Lua -->
                         <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 
                             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
 
                         </svg>
 
-                        <!-- Ícone Sol -->
                         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" aria-hidden="true">
 
@@ -69,12 +61,10 @@
         </nav>
     </header>
 
-    <!-- CONTEÚDO PRINCIPAL -->
     <div>
 
         <main class="card-cadastro-login">
 
-            <!-- VOLTAR AO SITE -->
             <a href="../index/index.html">
                 <i class="fa-solid fa-arrow-left" style="margin-right: 10px;"></i>
                 Voltar ao site
@@ -86,7 +76,6 @@
                 Informe seu e-mail e sua senha.
             </p>
 
-            <!-- FORMULÁRIO DE LOGIN -->
             <form id="form-login">
 
                 <div class="field">
@@ -119,7 +108,6 @@
 
             </form>
 
-            <!-- LINK PARA CADASTRO -->
             <div class="switch">
 
                 Não tem conta?
@@ -134,12 +122,9 @@
 
     </div>
 
-    <!-- AUTENTICAÇÃO -->
-   <script>
+<script>
     const formulario = document.getElementById("form-login");
     const botao = document.getElementById("btn_entrar");
-
-    console.log("LOGIN ATUALIZADO — versão 2");
 
     formulario.addEventListener("submit", async function (event) {
         event.preventDefault();
@@ -163,12 +148,13 @@
                 })
             });
 
-            const dados = await resposta.json();
-
             if (!resposta.ok) {
-                alert(dados.mensagem || "Não foi possível entrar.");
+                const mensagem = await resposta.text();
+                alert(mensagem || "Não foi possível entrar.");
                 return;
             }
+
+            const dados = await resposta.json();
 
             localStorage.setItem("ID_USUARIO", dados.id);
             localStorage.setItem("NOME_USUARIO", dados.nome);
@@ -181,7 +167,19 @@
                 JSON.stringify(dados.permissoes || [])
             );
 
-            window.location.href = "/dashboard/dashboard.html";
+            if (dados.role == "SCOREINVEST_ADMIN") {
+                window.location.href = "/area-cadastros/area-cadastros.html";
+
+            } else if (dados.role == "ADMIN") {
+                window.location.href = "/area-cadastros/area-cadastros.html";
+
+            } else if (dados.role == "ANALISTA") {
+                window.location.href = "/dashboard/dashboard.html";
+
+            } else {
+                alert("Perfil de usuário não reconhecido.");
+            }
+
         } catch (erro) {
             console.error("ERRO REAL DO LOGIN:", erro);
             alert("Erro no login: " + erro.message);

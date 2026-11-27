@@ -1,5 +1,4 @@
 var mysql = require("mysql2");
-
 var mySqlConfig = {
     host: process.env.DB_HOST,
     database: process.env.DB_DATABASE,
@@ -7,30 +6,36 @@ var mySqlConfig = {
     password: process.env.DB_PASSWORD,
     port: process.env.DB_PORT
 };
-
-function executar(instrucao, parametros) {
-    if (process.env.AMBIENTE_PROCESSO !== "producao" && process.env.AMBIENTE_PROCESSO !== "desenvolvimento") {
-        console.log("\nO AMBIENTE (produção OU desenvolvimento) NÃO FOI DEFINIDO EM .env\n");
-        return Promise.reject("AMBIENTE NÃO CONFIGURADO EM .env");
+function conectar() {
+    if (!["producao", "desenvolvimento"].includes(process.env.AMBIENTE_PROCESSO)) {
+        throw new Error("AMBIENTE NÃO CONFIGURADO EM .env");
     }
-
-    return new Promise(function (resolve, reject) {
-        var conexao = mysql.createConnection(mySqlConfig);
-        conexao.connect();
-
-        conexao.query(instrucao, parametros, function (erro, resultados) {
-            conexao.end();
-            if (erro) {
-                reject(erro);
-                return;
-            }
-            resolve(resultados);
-        });
-
-        conexao.on("error", function (erro) {
-            console.log("ERRO NO MySQL SERVER: ", erro.sqlMessage);
-        });
-    });
+    return mysql.createConnection(mySqlConfig).promise();
+}
+async function executar(instrucao, parametros) {
+    var conexao = conectar();
+    try {
+        var [resultados] = await conexao.query(instrucao, parametros);
+        return resultados;
+    } finally { await conexao.end(); }
 }
 
-module.exports = { executar };
+
+async function cadastrarEmpresaMaster(nome, cnpj, nomeMaster, email, senhaHash) {
+    var conexao = conectar();
+    try {
+        await conexao.beginTransaction();
+        var [empresas] = await conexao.query("SELECT id_empresa FROM empresa WHERE REPLACE(REPLACE(REPLACE(cnpj,'.',''),'/',''),'-','') = ?", [cnpj.replace(/\D/g, '')]);
+        var [usuarios] = await conexao.query("SELECT id_usuario FROM usuario WHERE email = ?", [email]);
+        if (empresas.length || usuarios.length) {
+            var erro = new Error("CNPJ ou e-mail já cadastrado"); erro.status = 409; throw erro;
+        }
+        var [empresa] = await conexao.query("INSERT INTO empresa (nome, cnpj) VALUES (?, ?)", [nome, cnpj]);
+        await conexao.query("INSERT INTO usuario (nome,email,senha_hash,id_empresa,id_perfil) VALUES (?,?,?,?,1)", [nomeMaster,email,senhaHash,empresa.insertId]);
+        await conexao.commit();
+        return empresa.insertId;
+    } catch (erro) {
+        await conexao.rollback(); throw erro;
+    } finally { await conexao.end(); }
+}
+module.exports = { executar, cadastrarEmpresaMaster };

@@ -1,14 +1,17 @@
 var usuarioModel = require("../models/usuarioModel");
 var bcrypt = require("bcrypt");
 
+
 function autenticar(req, res) {
     var email = req.body.emailServer;
     var senha = req.body.senhaServer;
+
 
     if (email == undefined || senha == undefined) {
         res.status(400).send("Preencha e-mail e senha!");
         return;
     }
+
 
     usuarioModel.autenticar(email)
         .then(function (resultado) {
@@ -17,24 +20,37 @@ function autenticar(req, res) {
                 return;
             }
 
+
             var usuario = resultado[0];
 
-            bcrypt.compare(senha, usuario.senha_hash).then(function (senhaCorreta) {
+
+            return bcrypt.compare(senha, usuario.senha_hash).then(function (senhaCorreta) {
                 if (!senhaCorreta) {
                     res.status(403).send("Email e/ou senha inválido(s)");
                     return;
                 }
+
 
                 if (usuario.ativo == 0) {
                     res.status(403).send("Usuário inativo");
                     return;
                 }
 
-                usuarioModel.buscarPermissoes(usuario.id).then(function (resultadoPermissoes) {
+
+                if (usuario.empresaAtiva == 0) {
+                    res.status(403).send("Sua empresa está inativa. Entre em contato com o administrador.");
+                    return;
+                }
+
+
+                return usuarioModel.buscarPermissoes(usuario.id).then(function (resultadoPermissoes) {
                     var permissoes = [];
+
+
                     for (var i = 0; i < resultadoPermissoes.length; i++) {
                         permissoes.push(resultadoPermissoes[i].codigo);
                     }
+
 
                     res.json({
                         id: usuario.id,
@@ -49,45 +65,28 @@ function autenticar(req, res) {
         })
         .catch(function (erro) {
             console.log(erro);
-            res.status(500).json(erro.sqlMessage);
+            res.status(500).send("Erro no servidor ou no banco de dados");
         });
 }
 
-function cadastrar(req, res) {
-    var nome = req.body.nomeServer;
-    var email = req.body.emailServer;
+
+async function cadastrar(req, res) {
+    var nome = String(req.body.nomeServer || "").trim();
+    var empresa = String(req.body.empresaServer || "").trim();
+    var email = String(req.body.emailServer || "").trim().toLowerCase();
     var senha = req.body.senhaServer;
-    var empresa = req.body.empresaServer;
-
-    if (nome == undefined || email == undefined || senha == undefined || empresa == undefined) {
-        res.status(400).send("Preencha todos os campos!");
-        return;
+    var cnpj = String(req.body.cnpjServer || "").replace(/\D/g, "");
+    if (!nome || nome.length > 50 || !empresa || empresa.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 100 || typeof senha !== "string" || senha.length < 6 || Buffer.byteLength(senha) > 72 || cnpj.length !== 14) {
+        return res.status(400).send("Confira os campos: CNPJ com 14 dígitos e senha com pelo menos 6 caracteres.");
     }
-
-    usuarioModel.buscarEmpresa(empresa)
-        .then(function (resultadoEmpresa) {
-            if (resultadoEmpresa.length == 0) {
-                res.status(404).send("Empresa não encontrada");
-                return;
-            }
-
-            var idEmpresa = resultadoEmpresa[0].id_empresa;
-
-            // Guarda só o hash da senha, nunca a senha
-            bcrypt.hash(senha, 10).then(function (senhaHash) {
-                usuarioModel.cadastrar(nome, email, senhaHash, idEmpresa)
-                    .then(function (resultado) {
-                        res.json(resultado);
-                    });
-            });
-        })
-        .catch(function (erro) {
-            console.log(erro);
-            res.status(500).json(erro.sqlMessage);
-        });
+    cnpj = cnpj.replace(/^(..)(...)(...)(....)(..)$/, "$1.$2.$3/$4-$5");
+    try {
+        var senhaHash = await bcrypt.hash(senha, 10);
+        var idEmpresa = await usuarioModel.cadastrarEmpresaMaster(empresa, cnpj, nome, email, senhaHash);
+        res.status(201).json({ idEmpresa: idEmpresa });
+    } catch (erro) {
+        console.log(erro);
+        res.status(erro.status || (erro.code === "ER_DUP_ENTRY" ? 409 : 500)).send(erro.status ? erro.message : erro.code === "ER_DUP_ENTRY" ? "CNPJ ou e-mail já cadastrado" : "Erro ao criar conta");
+    }
 }
-
-module.exports = {
-    autenticar,
-    cadastrar
-};
+module.exports = { autenticar, cadastrar };
