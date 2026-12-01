@@ -1,21 +1,23 @@
 var usuarioModel = require("../models/usuarioModel");
 var bcrypt = require("bcrypt");
+var tokenAcesso = require("../autenticacao/tokenAcesso");
 
 
 function autenticar(req, res) {
-    var email = req.body.emailServer;
-    var senha = req.body.senhaServer;
+    var corpo = req.body || {};
+    var email = corpo.emailServer;
+    var senha = corpo.senhaServer;
 
 
-    if (email == undefined || senha == undefined) {
+    if (typeof email !== "string" || !email.trim() || typeof senha !== "string" || !senha) {
         res.status(400).send("Preencha e-mail e senha!");
         return;
     }
 
 
-    usuarioModel.autenticar(email)
+    usuarioModel.autenticar(email.trim())
         .then(function (resultado) {
-            if (resultado.length == 0) {
+            if (resultado.length !== 1 || !resultado[0].senha_hash) {
                 res.status(403).send("Email e/ou senha inválido(s)");
                 return;
             }
@@ -27,18 +29,6 @@ function autenticar(req, res) {
             return bcrypt.compare(senha, usuario.senha_hash).then(function (senhaCorreta) {
                 if (!senhaCorreta) {
                     res.status(403).send("Email e/ou senha inválido(s)");
-                    return;
-                }
-
-
-                if (usuario.ativo == 0) {
-                    res.status(403).send("Usuário inativo");
-                    return;
-                }
-
-
-                if (usuario.empresaAtiva == 0) {
-                    res.status(403).send("Sua empresa está inativa. Entre em contato com o administrador.");
                     return;
                 }
 
@@ -58,7 +48,8 @@ function autenticar(req, res) {
                         email: usuario.email,
                         empresaId: usuario.empresaId,
                         role: usuario.role,
-                        permissoes: permissoes
+                        permissoes: permissoes,
+                        tokenAcesso: tokenAcesso.emitir(usuario.id)
                     });
                 });
             });

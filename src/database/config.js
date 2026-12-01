@@ -38,4 +38,22 @@ async function cadastrarEmpresaMaster(nome, cnpj, nomeMaster, email, senhaHash) 
         await conexao.rollback(); throw erro;
     } finally { await conexao.end(); }
 }
-module.exports = { executar, cadastrarEmpresaMaster };
+async function transacao(operacao) {
+    var conexao = conectar();
+    try {
+        await conexao.beginTransaction();
+        var resultado = await operacao(async function (sql, parametros) {
+            var [dados] = await conexao.query(sql, parametros);
+            return dados;
+        });
+        await conexao.commit();
+        return resultado;
+    } catch (erro) {
+        await conexao.rollback();
+        throw erro;
+    } finally {
+        await conexao.end();
+    }
+}
+
+module.exports = { executar, cadastrarEmpresaMaster, transacao };
