@@ -19,7 +19,7 @@
     <script src="../theme.js"></script>
 </head>
 
-<body>
+<body data-permissoes="MANAGE_ENTERPRISE,MANAGE_USERS">
 
     <div class="area">
 
@@ -30,10 +30,10 @@
             </a>
 
             <button type="button" class="ativo" data-painel="painel-inicio">Início</button>
-            <button type="button" data-painel="painel-empresa">Empresa</button>
-            <button type="button" data-painel="painel-funcionario">Funcionário</button>
-            <button type="button" data-painel="painel-ativo">Ativo</button>
+            <button type="button" data-painel="painel-empresa" data-perfil="SCOREINVEST_ADMIN">Empresa</button>
+            <button type="button" data-painel="painel-funcionario" data-perfil="ADMIN,SCOREINVEST_ADMIN">Funcionário</button>
             <a href="../dashboard/dashboard.html" class="link-dash">Ir para a dashboard</a>
+            <button type="button" data-sair>Sair</button>
 
             <button type="button" id="themeToggle" class="theme-switch"
                 role="switch" aria-checked="true"
@@ -61,44 +61,37 @@
 
         <main class="conteudo">
 
-            <!-- Início -->
             <section class="painel ativo" id="painel-inicio">
                 <h1>Bem-vindo ao ScoreInvest</h1>
+                <p class="sub">Você entrou como <b data-nome-usuario></b>.</p>
                 <p class="sub">Aqui você cadastra o que o sistema precisa para funcionar. Siga a ordem abaixo e depois acompanhe tudo na dashboard.</p>
 
                 <ol class="passos">
-                    <li>
+                    <li data-perfil="SCOREINVEST_ADMIN">
                         <div>
                             <h3>Empresa</h3>
-                            <p>O master cadastra a empresa com nome, CNPJ e e-mail.</p>
+                            <p>Gerencie os dados da sua empresa.</p>
                         </div>
                         <button type="button" class="link-painel" data-painel="painel-empresa">Cadastrar</button>
                     </li>
-                    <li>
+                    <li data-perfil="ADMIN,SCOREINVEST_ADMIN">
                         <div>
                             <h3>Funcionário</h3>
-                            <p>O dono da empresa cadastra quem vai usar o sistema e define o cargo de cada um.</p>
+                            <p>Gerencie os funcionários conforme seu perfil.</p>
                         </div>
                         <button type="button" class="link-painel" data-painel="painel-funcionario">Cadastrar</button>
-                    </li>
-                    <li>
-                        <div>
-                            <h3>Ativo</h3>
-                            <p>Cadastre o ativo com o ticker, o código e os responsáveis pela compra e pela venda.</p>
-                        </div>
-                        <button type="button" class="link-painel" data-painel="painel-ativo">Cadastrar</button>
                     </li>
                 </ol>
 
                 <a class="btn-primary-cadastro-login" href="../dashboard/dashboard.html">Ir para a dashboard</a>
             </section>
 
-            <!-- Empresa -->
-            <section class="painel" id="painel-empresa">
-                <h1>Cadastrar empresa</h1>
-                <p class="sub">Informe os dados da empresa para cadastrá-la.</p>
+            <section class="painel" id="painel-empresa" data-perfil="SCOREINVEST_ADMIN">
+                <h1>Minha empresa</h1>
+                <p class="sub">Consulte ou edite os dados da sua empresa.</p>
 
                 <form id="form-empresa">
+                    <input type="hidden" id="ipt_id_empresa">
                     <div class="form-grid">
 
                         <div class="field">
@@ -112,23 +105,35 @@
                                 inputmode="numeric" maxlength="18">
                         </div>
 
-                        <div class="field full">
-                            <label for="ipt_email_empresa">E-mail da empresa</label>
-                            <input type="email" id="ipt_email_empresa" required placeholder="contato@empresa.com" maxlength="100">
-                        </div>
-
                     </div>
 
-                    <button type="submit" class="btn-primary-cadastro-login">Cadastrar empresa</button>
+                    <button type="submit" id="btn_empresa" disabled class="btn-primary-cadastro-login">Salvar alterações</button>
+                    <button type="button" id="btn_cancelar_empresa" class="btn-cancelar" hidden>Cancelar edição</button>
                 </form>
+
+                <h2 style="margin-top: 32px;">Dados da empresa</h2>
+
+                <table style="width: 100%; text-align: left; margin-top: 12px;">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>CNPJ</th><th>Status</th><th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo_empresas"></tbody>
+                </table>
             </section>
 
-            <!-- Funcionário -->
-            <section class="painel" id="painel-funcionario">
+            <section class="painel" id="painel-funcionario" data-perfil="ADMIN,SCOREINVEST_ADMIN">
                 <h1>Cadastrar funcionário</h1>
-                <p class="sub">Informe os dados do funcionário para cadastrá-lo.</p>
+                <p class="sub">Gerencie os funcionários da empresa selecionada.</p>
 
+                <div class="field" data-perfil="SCOREINVEST_ADMIN"><label for="empresa_funcionario">Empresa</label><select id="empresa_funcionario"></select></div>
                 <form id="form-funcionario">
+                    <input type="hidden" id="ipt_id_funcionario">
+                    <div class="field" data-perfil="SCOREINVEST_ADMIN"><label for="perfil_funcionario">Perfil</label><select id="perfil_funcionario"><option value="ANALISTA">Analista</option><option value="ADMIN">Gerente</option></select></div>
+
                     <div class="form-grid">
 
                         <div class="field">
@@ -147,104 +152,33 @@
                                 autocomplete="new-password">
                         </div>
 
-                        <div class="field">
-                            <label for="slt_cargo">Cargo</label>
-                            <select id="slt_cargo" required>
-                                <option value="">Selecione o cargo</option>
-                                <!-- Troque pelos cargos da tabela role (value = id_role) -->
-                                <option value="2">Analista</option>
-                                <option value="3">Funcionário</option>
-                            </select>
-                        </div>
-
                     </div>
 
-                    <button type="submit" class="btn-primary-cadastro-login">Cadastrar funcionário</button>
+                    <button type="submit" id="btn_funcionario" class="btn-primary-cadastro-login">Cadastrar funcionário</button>
+                    <button type="button" id="btn_cancelar_edicao" hidden>Cancelar edição</button>
                 </form>
-            </section>
 
-            <!-- Ativo -->
-            <section class="painel" id="painel-ativo">
-                <h1>Cadastrar ativo</h1>
-                <p class="sub">Informe os dados do ativo para cadastrá-lo.</p>
+                <h2 style="margin-top: 32px;">Funcionários da empresa</h2>
 
-                <form id="form-ativo">
-                    <div class="form-grid">
-
-                        <div class="field">
-                            <label for="ipt_ticker">Ticker</label>
-                            <input type="text" id="ipt_ticker" required placeholder="Ex.: PETR4">
-                        </div>
-
-                        <div class="field">
-                            <label for="ipt_codigo_ativo">Código do ativo</label>
-                            <input type="text" id="ipt_codigo_ativo" required placeholder="Código do ativo">
-                        </div>
-
-                        <div class="field">
-                            <label for="ipt_responsavel_venda">Responsável pela venda</label>
-                            <input type="text" id="ipt_responsavel_venda" required placeholder="Nome do responsável">
-                        </div>
-
-                        <div class="field">
-                            <label for="ipt_responsavel_compra">Responsável pela compra</label>
-                            <input type="text" id="ipt_responsavel_compra" required placeholder="Nome do responsável">
-                        </div>
-
-                    </div>
-
-                    <button type="submit" class="btn-primary-cadastro-login">Cadastrar ativo</button>
-                </form>
+                <table style="width: 100%; text-align: left; margin-top: 12px;">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th><th>Perfil</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo_funcionarios"></tbody>
+                </table>
             </section>
 
         </main>
 
     </div>
 
-    <script>
-        // Troca de painel pelo menu lateral e pelos botões "Cadastrar"
-        function abrirPainel(id) {
-            document.querySelectorAll(".painel").forEach(function (p) {
-                p.classList.toggle("ativo", p.id === id);
-            });
-
-            document.querySelectorAll(".side button[data-painel]").forEach(function (b) {
-                b.classList.toggle("ativo", b.dataset.painel === id);
-            });
-        }
-
-        document.querySelectorAll("[data-painel]").forEach(function (botao) {
-            botao.addEventListener("click", function () {
-                abrirPainel(botao.dataset.painel);
-            });
-        });
-
-        const campoCnpj = document.getElementById("ipt_cnpj");
-
-        campoCnpj.addEventListener("input", function () {
-            const n = campoCnpj.value.replace(/\D/g, "");
-
-            let mascara = n.slice(0, 2);
-            if (n.length > 2) mascara += "." + n.slice(2, 5);
-            if (n.length > 5) mascara += "." + n.slice(5, 8);
-            if (n.length > 8) mascara += "/" + n.slice(8, 12);
-            if (n.length > 12) mascara += "-" + n.slice(12, 14);
-
-            campoCnpj.value = mascara;
-        });
-
-        // Envio dos dados, no momento apenas valores do console
-        document.querySelectorAll("form").forEach(function (form) {
-            form.addEventListener("submit", function (event) {
-                event.preventDefault();
-
-                const valores = Array.from(form.querySelectorAll("input, select"))
-                    .map(function (campo) { return campo.value; });
-
-                console.log(form.id, valores);
-            });
-        });
-    </script>
+    <script src="../shared/auth.js"></script>
+    <script src="area-cadastros.js"></script>
 
 </body>
 </html>

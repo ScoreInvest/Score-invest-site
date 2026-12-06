@@ -1,119 +1,83 @@
-const usuarioModel = require("../models/usuarioModel");
-const bcrypt = require("bcrypt");
+var usuarioModel = require("../models/usuarioModel");
+var bcrypt = require("bcrypt");
+var tokenAcesso = require("../autenticacao/tokenAcesso");
 
-async function autenticar(req, res) {
-    const email = req.body.emailServer;
-    const senha = req.body.senhaServer;
 
-    if (typeof email !== "string" || !email.trim()) {
-        return res.status(400).json({
-            mensagem: "Informe seu e-mail."
-        });
+function autenticar(req, res) {
+    var corpo = req.body || {};
+    var email = corpo.emailServer;
+    var senha = corpo.senhaServer;
+
+
+    if (typeof email !== "string" || !email.trim() || typeof senha !== "string" || !senha) {
+        res.status(400).send("Preencha e-mail e senha!");
+        return;
     }
 
-    if (typeof senha !== "string" || !senha.trim()) {
-        return res.status(400).json({
-            mensagem: "Informe sua senha."
-        });
-    }
 
-    try {
-        const resultado = await usuarioModel.autenticar(email.trim());
+    usuarioModel.autenticar(email.trim())
+        .then(function (resultado) {
+            if (resultado.length !== 1 || !resultado[0].senha_hash) {
+                res.status(403).send("Email e/ou senha inválido(s)");
+                return;
+            }
 
-        if (resultado.length === 0) {
-            return res.status(401).json({
-                mensagem: "E-mail ou senha inválidos."
+
+            var usuario = resultado[0];
+
+
+            return bcrypt.compare(senha, usuario.senha_hash).then(function (senhaCorreta) {
+                if (!senhaCorreta) {
+                    res.status(403).send("Email e/ou senha inválido(s)");
+                    return;
+                }
+
+
+                return usuarioModel.buscarPermissoes(usuario.id).then(function (resultadoPermissoes) {
+                    var permissoes = [];
+
+
+                    for (var i = 0; i < resultadoPermissoes.length; i++) {
+                        permissoes.push(resultadoPermissoes[i].codigo);
+                    }
+
+
+                    res.json({
+                        id: usuario.id,
+                        nome: usuario.nome,
+                        email: usuario.email,
+                        empresaId: usuario.empresaId,
+                        role: usuario.role,
+                        permissoes: permissoes,
+                        tokenAcesso: tokenAcesso.emitir(usuario.id)
+                    });
+                });
             });
-        }
-
-        const usuario = resultado[0];
-
-        const senhaCorreta = await bcrypt.compare(
-            senha,
-            usuario.password_hash
-        );
-
-        if (!senhaCorreta) {
-            return res.status(401).json({
-                mensagem: "E-mail ou senha inválidos."
-            });
-        }
-
-        const resultadoPermissoes = await usuarioModel.buscarPermissoes(
-            usuario.id
-        );
-
-        const permissoes = resultadoPermissoes.map(function (linha) {
-            return linha.name_permission;
+        })
+        .catch(function (erro) {
+            console.log(erro);
+            res.status(500).send("Erro no servidor ou no banco de dados");
         });
-
-        return res.status(200).json({
-            id: usuario.id,
-            nome: usuario.userr_name,
-            email: usuario.email,
-            empresaId: usuario.fk_empresa,
-            role: usuario.name_role,
-            permissoes
-        });
-    } catch (erro) {
-        console.error("Erro ao autenticar:", erro);
-
-        return res.status(500).json({
-            mensagem: "Erro interno ao realizar o login."
-        });
-    }
 }
+
 
 async function cadastrar(req, res) {
-    const nome = req.body.nomeServer;
-    const email = req.body.emailServer;
-    const senha = req.body.senhaServer;
-    const empresa = req.body.empresaServer;
-
-    if (typeof nome !== "string" || !nome.trim()) {
-        return res.status(400).send("Informe seu nome.");
+    var nome = String(req.body.nomeServer || "").trim();
+    var empresa = String(req.body.empresaServer || "").trim();
+    var email = String(req.body.emailServer || "").trim().toLowerCase();
+    var senha = req.body.senhaServer;
+    var cnpj = String(req.body.cnpjServer || "").replace(/\D/g, "");
+    if (!nome || nome.length > 50 || !empresa || empresa.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 100 || typeof senha !== "string" || senha.length < 6 || Buffer.byteLength(senha) > 72 || cnpj.length !== 14) {
+        return res.status(400).send("Confira os campos: CNPJ com 14 dígitos e senha com pelo menos 6 caracteres.");
     }
-
-    if (typeof email !== "string" || !email.trim()) {
-        return res.status(400).send("Informe seu e-mail.");
-    }
-
-    if (typeof senha !== "string" || !senha.trim()) {
-        return res.status(400).send("Informe sua senha.");
-    }
-
-    if (typeof empresa !== "string" || !empresa.trim()) {
-        return res.status(400).send("Informe sua empresa.");
-    }
-
+    cnpj = cnpj.replace(/^(..)(...)(...)(....)(..)$/, "$1.$2.$3/$4-$5");
     try {
-        const empresas = await usuarioModel.buscarEmpresa(empresa.trim());
-
-        if (empresas.length === 0) {
-            return res.status(400).send("Empresa não encontrada!");
-        }
-
-        const fkEmpresa = empresas[0].id_enterprise;
-        const senhaHash = await bcrypt.hash(senha, 10);
-
-        const resultado = await usuarioModel.cadastrar(
-            nome.trim(),
-            email.trim(),
-            senhaHash,
-            fkEmpresa
-        );
-
-        return res.status(201).json(resultado);
+        var senhaHash = await bcrypt.hash(senha, 10);
+        var idEmpresa = await usuarioModel.cadastrarEmpresaMaster(empresa, cnpj, nome, email, senhaHash);
+        res.status(201).json({ idEmpresa: idEmpresa });
     } catch (erro) {
-        console.error("Erro ao cadastrar:", erro);
-
-        return res.status(500).json({
-            mensagem: "Erro interno ao realizar o cadastro."
-        });
+        console.log(erro);
+        res.status(erro.status || (erro.code === "ER_DUP_ENTRY" ? 409 : 500)).send(erro.status ? erro.message : erro.code === "ER_DUP_ENTRY" ? "CNPJ ou e-mail já cadastrado" : "Erro ao criar conta");
     }
 }
-
-module.exports = {
-    autenticar,
-    cadastrar
-};
+module.exports = { autenticar, cadastrar };

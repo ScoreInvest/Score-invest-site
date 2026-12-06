@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -25,12 +26,13 @@
         </div>
 
         <div class="usuario">
-            <span>Analista Financeiro</span>
+            <span data-nome-perfil></span>
 
             <div class="perfil-container">
                 <button type="button" class="perfil-icone" id="botaoPerfil"
                     aria-label="Abrir menu do perfil"
-                    aria-expanded="false" aria-controls="menuPerfil">
+                    aria-expanded="false" aria-controls="menuPerfil"
+                    data-inicial-usuario>
                     C
                 </button>
 
@@ -60,6 +62,17 @@
                         <span class="opcao-icone">⚙</span>
                         Configurações
                     </a>
+
+                    <a href="../area-cadastros/area-cadastros.html"
+                        class="opcao-perfil" data-area-cadastros>
+                        <span class="opcao-icone">＋</span>
+                        Cadastros
+                    </a>
+
+                    <button type="button" class="opcao-perfil" data-sair>
+                        <span class="opcao-icone">↪</span>
+                        Sair
+                    </button>
 
                 </div>
             </div>
@@ -131,7 +144,7 @@
                     <div class="card">
                         <p class="card-titulo">Ativos próximos da mínima</p>
                         <h2>2</h2>
-                        <p class="negativo">Nos último 30 dias</p>
+                        <p class="negativo">Nos últimos 30 dias</p>
                     </div>
 
                 </section>
