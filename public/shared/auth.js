@@ -1,3 +1,4 @@
+
 (function () {
     function obterPermissoes() {
         try {
@@ -14,6 +15,8 @@
     }
 
     const permissoes = obterPermissoes();
+    const role = localStorage.getItem("ROLE_USUARIO");
+    const nomeUsuario = localStorage.getItem("NOME_USUARIO") || "";
 
     function temPermissao(permissao) {
         return permissoes.includes(permissao);
@@ -65,11 +68,38 @@
     });
 
     document.querySelectorAll("[data-nome-usuario]").forEach(function (elemento) {
-        elemento.textContent =
-            localStorage.getItem("NOME_USUARIO") || "";
+        elemento.textContent = nomeUsuario;
+    });
+
+    var nomePerfil = "";
+
+    if (role == "SCOREINVEST_ADMIN") {
+        nomePerfil = "Administrador ScoreInvest";
+    } else if (role == "ADMIN") {
+        nomePerfil = "Gerente";
+    } else if (role == "ANALISTA") {
+        nomePerfil = "Analista Financeiro";
+    }
+
+    document.querySelectorAll("[data-nome-perfil]").forEach(function (elemento) {
+        elemento.textContent = nomePerfil;
+    });
+
+    document.querySelectorAll("[data-inicial-usuario]").forEach(function (elemento) {
+        elemento.textContent = nomeUsuario.charAt(0).toUpperCase() || "?";
+    });
+
+    document.querySelectorAll("[data-area-cadastros]").forEach(function (elemento) {
+        if (
+            (role != "SCOREINVEST_ADMIN" && role != "ADMIN") ||
+            (!temPermissao("MANAGE_ENTERPRISE") && !temPermissao("MANAGE_USERS"))
+        ) {
+            elemento.remove();
+        }
     });
 
     document.querySelectorAll("[data-sair]").forEach(function (botao) {
         botao.addEventListener("click", sair);
     });
+
 })();

@@ -1,4 +1,4 @@
-/* cadastros.css — estilo único de todas as páginas de cadastro e login (empresa, carteira, funcionário) */
+
 
 :root {
     --bg: #08090b;
@@ -6,15 +6,19 @@
     --surface-2: #1b1d21;
     --border: #2a2d32;
 
+
     --text: #f2f3f5;
     --text-muted: #a5a9b1;
+
 
     --accent: #69ce7c;
     --on-accent: #102715;
     --header-bg: #08090b;
 
+
     color-scheme: dark;
 }
+
 
 :root[data-theme="light"] {
     --bg: #d9deda;
@@ -29,11 +33,13 @@
     color-scheme: light;
 }
 
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
+
 
 body {
     font-family: "Manrope", sans-serif;
@@ -42,10 +48,12 @@ body {
     line-height: 1.7;
 }
 
+
 a {
     color: inherit;
     text-decoration: none;
 }
+
 
 img,
 svg {
@@ -53,9 +61,11 @@ svg {
     max-width: 100%;
 }
 
+
 button {
     font: inherit;
 }
+
 
 a:focus-visible,
 button:focus-visible,
@@ -65,7 +75,8 @@ button:focus-visible,
     outline-offset: 3px;
 }
 
-/* Menu */
+
+
 
 header {
     position: sticky;
@@ -74,6 +85,7 @@ header {
     background: var(--header-bg);
     border-bottom: 1px solid var(--border);
 }
+
 
 nav {
     display: flex;
@@ -86,6 +98,7 @@ nav {
     padding: 16px 24px;
 }
 
+
 .logo {
     display: inline-flex;
     align-items: center;
@@ -96,15 +109,18 @@ nav {
     letter-spacing: -0.6px;
 }
 
+
 .logo img {
     width: 44px;
     height: 44px;
     object-fit: contain;
 }
 
+
 .logo b {
     color: var(--accent);
 }
+
 
 .nav-actions {
     display: flex;
@@ -112,7 +128,8 @@ nav {
     gap: 16px;
 }
 
-/* Botão de tema */
+
+
 
 .theme-switch {
     position: relative;
@@ -125,6 +142,7 @@ nav {
     background: var(--surface-2);
     cursor: pointer;
 }
+
 
 .theme-switch .thumb {
     position: absolute;
@@ -141,34 +159,41 @@ nav {
     transition: transform 180ms ease;
 }
 
+
 .theme-switch svg {
     width: 14px;
     height: 14px;
 }
 
+
 .theme-switch .icon-sun {
     display: none;
 }
+
 
 :root[data-theme="light"] .theme-switch .thumb {
     transform: translateX(26px);
 }
 
+
 :root[data-theme="light"] .theme-switch .icon-moon {
     display: none;
 }
+
 
 :root[data-theme="light"] .theme-switch .icon-sun {
     display: block;
 }
 
-/* Card de cadastro e login */
+
+
 
 #body-cadastro-login > div {
     display: flex;
     justify-content: center;
     padding: 60px 20px;
 }
+
 
 .card-cadastro-login {
     width: min(100%, 440px);
@@ -178,6 +203,7 @@ nav {
     background: var(--surface);
 }
 
+
 .card-cadastro-login > a {
     display: inline-block;
     margin-bottom: 24px;
@@ -185,9 +211,11 @@ nav {
     font-size: 13px;
 }
 
+
 .card-cadastro-login > a:hover {
     color: var(--accent);
 }
+
 
 .card-cadastro-login h1 {
     font-size: 26px;
@@ -195,15 +223,18 @@ nav {
     letter-spacing: -0.5px;
 }
 
+
 .card-cadastro-login .sub {
     margin-bottom: 24px;
     color: var(--text-muted);
     font-size: 14px;
 }
 
+
 .field {
     margin-bottom: 18px;
 }
+
 
 .field label {
     display: block;
@@ -211,6 +242,7 @@ nav {
     font-size: 13px;
     font-weight: 700;
 }
+
 
 .field input,
 .field select {
@@ -224,9 +256,11 @@ nav {
     font-size: 14px;
 }
 
+
 .field input::placeholder {
     color: var(--text-muted);
 }
+
 
 .field select {
     appearance: none;
@@ -239,10 +273,12 @@ nav {
     background-size: 16px;
 }
 
+
 .field select option {
     background: var(--surface);
     color: var(--text);
 }
+
 
 .btn-primary-cadastro-login {
     width: 100%;
@@ -260,16 +296,19 @@ nav {
         border-color 180ms ease;
 }
 
+
 .btn-primary-cadastro-login:hover {
     background: var(--surface);
     color: var(--accent);
     border-color: var(--accent);
 }
 
+
 .btn-primary-cadastro-login:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
 
 .switch {
     margin-top: 22px;
@@ -278,30 +317,36 @@ nav {
     text-align: center;
 }
 
+
 .switch a {
     color: var(--accent);
     font-weight: 700;
 }
+
 
 @media (max-width: 600px) {
     nav {
         padding-inline: 20px;
     }
 
+
     .logo {
         gap: 5px;
         font-size: 18px;
     }
+
 
     .logo img {
         width: 32px;
         height: 32px;
     }
 
+
     .card-cadastro-login {
         padding: 24px 20px;
     }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -311,13 +356,15 @@ nav {
     }
 }
 
-/* Área de cadastros (menu lateral + formulários largos) */
+
+
 
 .area {
     display: grid;
     grid-template-columns: 220px 1fr;
     min-height: calc(100vh - 87px);
 }
+
 
 .side {
     display: flex;
@@ -327,6 +374,7 @@ nav {
     border-right: 1px solid var(--border);
     background: var(--surface);
 }
+
 
 .side button[data-painel] {
     padding: 10px 14px;
@@ -340,9 +388,11 @@ nav {
     cursor: pointer;
 }
 
+
 .side button[data-painel]:hover {
     color: var(--accent);
 }
+
 
 .side button[data-painel].ativo {
     border-color: var(--border);
@@ -350,9 +400,11 @@ nav {
     color: var(--accent);
 }
 
+
 .conteudo {
     padding: 40px 32px;
 }
+
 
 .painel {
     display: none;
@@ -363,9 +415,11 @@ nav {
     background: var(--surface);
 }
 
+
 .painel.ativo {
     display: block;
 }
+
 
 .painel h1 {
     font-size: 26px;
@@ -373,11 +427,13 @@ nav {
     letter-spacing: -0.5px;
 }
 
+
 .painel .sub {
     margin-bottom: 24px;
     color: var(--text-muted);
     font-size: 14px;
 }
+
 
 .form-grid {
     display: grid;
@@ -385,19 +441,23 @@ nav {
     gap: 0 20px;
 }
 
+
 .form-grid .full {
     grid-column: 1 / -1;
 }
+
 
 .painel .btn-primary-cadastro-login {
     width: auto;
     padding-inline: 32px;
 }
 
+
 @media (max-width: 760px) {
     .area {
         grid-template-columns: 1fr;
     }
+
 
     .side {
         flex-direction: row;
@@ -407,24 +467,29 @@ nav {
         border-bottom: 1px solid var(--border);
     }
 
+
     .side button[data-painel] {
         white-space: nowrap;
     }
+
 
     .conteudo {
         padding: 24px 16px;
     }
 
+
     .painel {
         padding: 24px 20px;
     }
+
 
     .form-grid {
         grid-template-columns: 1fr;
     }
 }
 
-/* Boas-vindas e link para a dashboard */
+
+
 
 .passos {
     display: grid;
@@ -433,6 +498,7 @@ nav {
     list-style: none;
     counter-reset: passo;
 }
+
 
 .passos li {
     display: flex;
@@ -444,6 +510,7 @@ nav {
     background: var(--bg);
     counter-increment: passo;
 }
+
 
 .passos li::before {
     content: counter(passo);
@@ -459,18 +526,22 @@ nav {
     font-weight: 700;
 }
 
+
 .passos li > div {
     flex: 1;
 }
+
 
 .passos h3 {
     font-size: 15px;
 }
 
+
 .passos p {
     color: var(--text-muted);
     font-size: 13px;
 }
+
 
 .link-painel {
     padding: 8px 14px;
@@ -483,15 +554,18 @@ nav {
     cursor: pointer;
 }
 
+
 .link-painel:hover {
     border-color: var(--accent);
 }
+
 
 .painel a.btn-primary-cadastro-login {
     display: inline-flex;
     align-items: center;
     justify-content: center;
 }
+
 
 .side .link-dash {
     margin-top: auto;
@@ -503,9 +577,11 @@ nav {
     font-weight: 700;
 }
 
+
 .side .link-dash:hover {
     border-color: var(--accent);
 }
+
 
 @media (max-width: 760px) {
     .side .link-dash {
@@ -514,16 +590,19 @@ nav {
         white-space: nowrap;
     }
 
+
     .passos li {
         flex-wrap: wrap;
     }
 }
 
-/* Menu lateral com logo, painéis ocupando a tela */
+
+
 
 .area {
     min-height: 100vh;
 }
+
 
 .side {
     position: sticky;
@@ -532,26 +611,31 @@ nav {
     height: 100vh;
 }
 
+
 .side .logo {
     margin-bottom: 16px;
     padding-left: 6px;
     font-size: 19px;
 }
 
+
 .side .logo img {
     width: 36px;
     height: 36px;
 }
 
+
 .side .theme-switch {
     margin-top: 12px;
 }
+
 
 .conteudo {
     display: flex;
     align-items: center;
     justify-content: center;
 }
+
 
 .painel {
     width: 100%;
@@ -560,26 +644,140 @@ nav {
     padding: 40px;
 }
 
+
 .form-grid {
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
+
 
 .form-grid .full {
     grid-column: auto;
 }
 
+
 .passos {
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
+
 
 .passos li {
     flex-direction: column;
     align-items: flex-start;
 }
 
+
 .link-painel {
     margin-top: auto;
 }
+
+
+.painel table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+
+.painel table th {
+    padding: 14px 12px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    text-align: left;
+}
+
+
+.painel table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+
+.painel table tbody tr:hover {
+    background: var(--surface-2);
+}
+
+
+
+
+#corpo_funcionarios button {
+    padding: 7px 14px;
+    margin: 4px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    background: transparent;
+    cursor: pointer;
+}
+
+
+
+
+#corpo_funcionarios button:first-child {
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+
+#corpo_funcionarios button:first-child:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+
+
+
+#corpo_funcionarios button:nth-child(2) {
+    color: #e57373;
+    border: 1px solid #e57373;
+}
+
+
+#corpo_funcionarios button:nth-child(2):hover {
+    background: #e57373;
+    color: #111215;
+}
+
+
+
+
+#btn_cancelar_edicao {
+    padding: 10px 20px;
+    margin-left: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+}
+
+
+#ipt_senha_funcionario:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+.conteudo {
+    min-width: 0;
+}
+
+
+.painel {
+    overflow-x: auto;
+}
+
+
+@media (max-width: 760px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .painel table {
+        min-width: 550px;
+    }
+}
+
 
 @media (max-width: 760px) {
     .side {
@@ -588,20 +786,31 @@ nav {
         height: auto;
     }
 
+
     .side .logo {
         flex-shrink: 0;
         margin-bottom: 0;
     }
 
+
     .side .theme-switch {
         margin-top: 0;
     }
+
 
     .conteudo {
         padding: 24px 16px;
     }
 
+
     .painel {
         padding: 24px 20px;
     }
 }
+
+
+
+
+[hidden] { display: none !important; }
+#corpo_empresas button, #corpo_funcionarios button.acao, .btn-cancelar, .side [data-sair] { padding: 8px 12px; margin: 3px; border: 1px solid var(--accent); border-radius: 6px; background: transparent; color: var(--accent); cursor: pointer; }
+#corpo_empresas button.perigo { color: #e57373; border-color: #e57373; }
