@@ -1,31 +1,23 @@
-let database = require("../database/config")
-let bcrypt = require("bcrypt");
+const database = require("../database/config");
 
+function buscarEmpresa(nomeEmpresa) {
+    const instrucaoSql = `
+        SELECT id_empresa, id_empresa AS id_enterprise
+        FROM empresa
+        WHERE nome = '${nomeEmpresa}';
+    `;
 
-function buscarEmpresa(nomeEmpresa){
-    console.log("Empresa recebida no model: ", nomeEmpresa);
-
-    let instrucaoSql = `
-        SELECT id_enterprise
-        FROM enterprise
-        WHERE name = '${nomeEmpresa}';`;
-
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
 
-
-
-// Coloque os mesmos parâmetros aqui. Vá para a let instrucaoSql
 function cadastrar(nome, email, senhaHash, fkEmpresa) {
-
-    let instrucaoSql = `
-        INSERT INTO userr (
-            userr_name,
-            password_hash,
+    const instrucaoSql = `
+        INSERT INTO usuario (
+            nome,
+            senha_hash,
             email,
-            fk_empresa,
-            fk_role
+            id_empresa,
+            id_perfil
         )
         VALUES (
             '${nome}',
@@ -33,33 +25,35 @@ function cadastrar(nome, email, senhaHash, fkEmpresa) {
             '${email}',
             ${fkEmpresa},
             (
-                SELECT id_role
-                FROM role
-                WHERE name_role = 'ANALISTA'
+                SELECT id_perfil
+                FROM perfil
+                WHERE nome = 'ANALISTA'
             )
         );
     `;
-
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
 
     return database.executar(instrucaoSql);
 }
 
 function autenticar(email) {
-    console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function entrar(): ", email)
-    let instrucaoSql = `
-    SELECT
-        u.*,
-        e.name AS empresa,
-        r.name_role AS name_role
-    FROM userr u
-    JOIN enterprise e
-        ON u.fk_empresa = e.id_enterprise
-    JOIN role r
-        ON u.fk_role = r.id_role
-    WHERE u.email = '${email}'
-`;
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    const instrucaoSql = `
+        SELECT
+            u.*,
+            u.id_usuario AS id,
+            u.nome AS userr_name,
+            u.senha_hash AS password_hash,
+            u.id_empresa AS fk_empresa,
+            u.id_perfil AS fk_role,
+            e.nome AS empresa,
+            p.nome AS name_role
+        FROM usuario u
+        JOIN empresa e
+            ON u.id_empresa = e.id_empresa
+        JOIN perfil p
+            ON u.id_perfil = p.id_perfil
+        WHERE u.email = '${email}';
+    `;
+
     return database.executar(instrucaoSql);
 }
 
@@ -71,13 +65,14 @@ function buscarPermissoes(idUsuario) {
     }
 
     const instrucaoSql = `
-        SELECT DISTINCT p.name_permission
-        FROM userr u
-        JOIN role_permissions rp
-            ON rp.id_role_fk = u.fk_role
-        JOIN permissions p
-            ON p.id_permission = rp.id_permission_fk
-        WHERE u.id = ${id};
+        SELECT DISTINCT
+            p.codigo AS name_permission
+        FROM usuario u
+        JOIN perfil_permissao pp
+            ON pp.id_perfil = u.id_perfil
+        JOIN permissao p
+            ON p.id_permissao = pp.id_permissao
+        WHERE u.id_usuario = ${id};
     `;
 
     return database.executar(instrucaoSql);
