@@ -151,6 +151,28 @@ async function carregarDashboard() {
         },
       },
     });
+
+    new Chart(document.getElementById("graficoRosca"), {
+    type: "doughnut",
+    data: {
+        labels: ["Golden Cross", "Death Cross"],
+        datasets: [{
+            label: "Ativos",
+            data: [golden, death],
+            backgroundColor: ["#20b875", "#e65360"],
+            borderColor: "#101719",
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "60%",
+        plugins: {
+            legend: legenda
+        }
+    }
+});
   } catch (erro) {
     console.error("Erro na dashboard:", erro);
 
