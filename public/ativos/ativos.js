@@ -96,15 +96,7 @@ async function carregarWatchlist() {
     status.textContent = "Carregando ativos...";
 
     try {
-        const resposta = await fetch("/ativos/watchlist");
-
-        if (!resposta.ok) {
-            throw new Error(
-                "Falha ao consultar a watchlist. HTTP " + resposta.status
-            );
-        }
-
-        const ativos = await resposta.json();
+        const ativos = await window.watchlistDados.obter();
 
         if (!Array.isArray(ativos)) {
             throw new Error("O servidor retornou um formato inesperado.");
