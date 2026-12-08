@@ -12,9 +12,9 @@
 
     <!-- CSS específico da página -->
     <link rel="stylesheet" href="ativos.css">
-    <script src="ativos.js"></script>
-
     <script src="../shared/auth.js" defer></script>
+    <script src="../shared/watchlist-dados.js" defer></script>
+    <script src="ativos.js" defer></script>
 </head>
 
 <body>
@@ -30,10 +30,8 @@
             <span>Analista Financeiro</span>
 
             <div class="perfil-container">
-                <button type="button" class="perfil-icone" id="botaoPerfil"
-                    aria-label="Abrir menu do perfil"
-                    aria-expanded="false"
-                    aria-controls="menuPerfil">
+                <button type="button" class="perfil-icone" id="botaoPerfil" aria-label="Abrir menu do perfil"
+                    aria-expanded="false" aria-controls="menuPerfil">
                     C
                 </button>
 
@@ -74,36 +72,37 @@
 
                 <h3>Watchlist de oportunidades</h3>
 
-<p>
-    Cruzamento mais recente por ativo nos últimos 5 pregões
-    disponíveis na base. Preços referentes à data do sinal.
-</p>
+                <p>
+                    Cruzamento mais recente por ativo nos últimos 5 pregões
+                    disponíveis na base. Preços referentes à data do sinal.
+                </p>
 
-<p id="statusWatchlist" role="status">
-    Carregando ativos...
-</p>
+                <p id="statusWatchlist" role="status">
+                    Carregando ativos...
+                </p>
 
-<table>
-    <thead>
-        <tr>
-            <th>Ativo</th>
-            <th>Data do sinal</th>
-            <th>Abertura</th>
-            <th>Fechamento</th>
-            <th>Máximo</th>
-            <th>Mínimo</th>
-            <th>Volume</th>
-            <th>MM7</th>
-            <th>MM21</th>
-            <th>Sinal</th>
-        </tr>
-    </thead>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ativo</th>
+                            <th>Data do sinal</th>
+                            <th>Abertura</th>
+                            <th>Fechamento</th>
+                            <th>Máximo</th>
+                            <th>Mínimo</th>
+                            <th>Volume</th>
+                            <th>MM7</th>
+                            <th>MM21</th>
+                            <th>Sinal</th>
+                        </tr>
+                    </thead>
 
-    <tbody id="listaWatchlist"></tbody>
-</table>
+                    <tbody id="listaWatchlist"></tbody>
+                </table>
 
-    <!-- JavaScript específico da página -->
-    <script src="ativos.js" defer></script>
+                <!-- JavaScript específico da página -->
+                <script src="ativos.js" defer></script>
 
 </body>
+
 </html>

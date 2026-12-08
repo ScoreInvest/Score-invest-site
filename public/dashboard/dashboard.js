@@ -26,15 +26,7 @@ async function carregarDashboard() {
     const status = document.getElementById("statusDashboard");
 
     try {
-        const resposta = await fetch("/ativos/watchlist", {
-            cache: "no-store"
-        });
-
-        if (!resposta.ok) {
-            throw new Error("Erro HTTP " + resposta.status);
-        }
-
-        const ativos = await resposta.json();
+        const ativos = await window.watchlistDados.obter();
 
         if (!Array.isArray(ativos)) {
             throw new Error(
@@ -105,73 +97,66 @@ async function carregarDashboard() {
             }
         };
 
-        new Chart(document.getElementById("graficoBarras"), {
-            type: "bar",
-            data: {
-                labels: datas,
-                datasets: [
-                    {
-                        label: "Golden Cross",
-                        data: contarPorData("GOLDEN_CROSS"),
-                        backgroundColor: "#20b875"
-                    },
-                    {
-                        label: "Death Cross",
-                        data: contarPorData("DEATH_CROSS"),
-                        backgroundColor: "#e65360"
-                    }
-                ]
+       new Chart(document.getElementById("graficoBarras"), {
+    type: "bar",
+    data: {
+        labels: ativos.map(ativo => ativo.ticker),
+        datasets: [
+            {
+                label: "MM7",
+                data: ativos.map(ativo =>
+                    ativo.mm7 == null ? null : Number(ativo.mm7)
+                ),
+                backgroundColor: "#20b875"
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: legenda
+            {
+                label: "MM21",
+                data: ativos.map(ativo =>
+                    ativo.mm21 == null ? null : Number(ativo.mm21)
+                ),
+                backgroundColor: "#078cf0"
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: legenda,
+            tooltip: {
+                callbacks: {
+                    afterTitle: itens =>
+                        "Sinal em "
+                        + ativos[itens[0].dataIndex].data_sinal
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: {
+                    color: "#a0aaa8",
+                    autoSkip: false,
+                    minRotation: 45,
+                    maxRotation: 60
+                }
+            },
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: "Preço (R$)",
+                    color: "#a0aaa8"
                 },
-                scales: {
-                    x: {
-                        ticks: {
-                            color: "#a0aaa8"
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            precision: 0,
-                            color: "#a0aaa8"
-                        },
-                        grid: {
-                            color: "#303a38"
-                        }
-                    }
+                ticks: {
+                    color: "#a0aaa8"
+                },
+                grid: {
+                    color: "#303a38"
                 }
             }
-        });
-
-        new Chart(document.getElementById("graficoRosca"), {
-            type: "doughnut",
-            data: {
-                labels: ["Golden Cross", "Death Cross"],
-                datasets: [
-                    {
-                        label: "Ativos",
-                        data: [golden, death],
-                        backgroundColor: ["#20b875", "#e65360"],
-                        borderColor: "#101719",
-                        borderWidth: 2
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                cutout: "60%",
-                plugins: {
-                    legend: legenda
-                }
-            }
-        });
-
+        }
+    }
+});
     } catch (erro) {
         console.error("Erro na dashboard:", erro);
 
