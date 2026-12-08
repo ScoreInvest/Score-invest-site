@@ -15,27 +15,51 @@ async function usuarioAtivo(idUsuario) {
 
 async function buscar(idUsuario) {
     var dados = await database.executar(`
-        SELECT ativo
+        SELECT canal, ativo
         FROM configuracao_notificacao
         WHERE id_usuario = ?
-          AND canal = 'SLACK'
           AND tipo_alerta = 'EXECUCAO_ETL'
+        ORDER BY id_configuracao DESC
+        LIMIT 1
     `, [idUsuario]);
 
     return {
+        canal: dados.length ? dados[0].canal : "",
         ativo: dados.length > 0 && Number(dados[0].ativo) === 1
     };
 }
 
-function salvar(idUsuario, ativo) {
+async function salvar(idUsuario, ativo, canal) {
     var valor = ativo ? 1 : 0;
+
+    var existentes = await database.executar(`
+        SELECT id_configuracao
+        FROM configuracao_notificacao
+        WHERE id_usuario = ?
+          AND tipo_alerta = 'EXECUCAO_ETL'
+        ORDER BY id_configuracao DESC
+        LIMIT 1
+    `, [idUsuario]);
+
+    if (existentes.length > 0) {
+        return database.executar(`
+            UPDATE configuracao_notificacao
+            SET canal = ?, ativo = ?
+            WHERE id_configuracao = ? AND id_usuario = ?
+        `, [
+            canal,
+            valor,
+            existentes[0].id_configuracao,
+            idUsuario
+        ]);
+    }
 
     return database.executar(`
         INSERT INTO configuracao_notificacao
             (id_usuario, canal, intervalo_minutos, tipo_alerta, ativo)
-        VALUES (?, 'SLACK', 1440, 'EXECUCAO_ETL', ?)
+        VALUES (?, ?, 1440, 'EXECUCAO_ETL', ?)
         ON DUPLICATE KEY UPDATE ativo = ?
-    `, [idUsuario, valor, valor]);
+    `, [idUsuario, canal, valor, valor]);
 }
 
 module.exports = { usuarioAtivo, buscar, salvar };

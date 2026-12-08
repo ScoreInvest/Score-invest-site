@@ -47,11 +47,26 @@ async function salvar(req, res) {
         });
     }
 
+    var canal = typeof req.body.canal === "string"
+        ? req.body.canal.trim()
+        : "";
+
+    if (!canal || canal.length > 100 || /[\r\n]/.test(canal)) {
+        return res.status(400).json({
+            mensagem: "Informe o nome do canal com até 100 caracteres."
+        });
+    }
+
     try {
-        await modelo.salvar(req.idUsuarioNotificacao, req.body.ativo);
+        await modelo.salvar(
+            req.idUsuarioNotificacao,
+            req.body.ativo,
+            canal
+        );
 
         res.json({
             ativo: req.body.ativo,
+            canal: canal,
             mensagem: "Configuração salva."
         });
     } catch (erro) {
