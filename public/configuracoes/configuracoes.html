@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>ScoreInvest — Notificações</title>
 
     <link rel="stylesheet" href="../shared/style.css">
+
     <script src="../shared/auth.js" defer></script>
     <script src="configuracoes.js" defer></script>
 
@@ -30,6 +33,28 @@
             margin: 14px 0;
         }
 
+        .campo-canal {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid var(--borda);
+            border-radius: 5px;
+            background: var(--fundo-card);
+            color: var(--texto);
+            font: inherit;
+        }
+
+        .campo-canal:focus {
+            outline: 2px solid var(--verde);
+            outline-offset: 2px;
+        }
+
+        .campo-canal:disabled {
+            opacity: 0.6;
+        }
+
         .opcao-notificacao {
             display: flex;
             align-items: center;
@@ -37,7 +62,7 @@
             margin-top: 18px;
         }
 
-        .opcao-notificacao input {
+        .opcao-notificacao input[type="checkbox"] {
             width: 20px;
             height: 20px;
             accent-color: var(--verde);
@@ -72,6 +97,7 @@
 
         <div class="usuario">
             <span data-nome-usuario></span>
+
             <button type="button" class="opcao-perfil" data-sair>
                 Sair
             </button>
@@ -105,18 +131,42 @@
                     <h2>Avisos automáticos</h2>
 
                     <form id="formNotificacoes">
+                        <p>
+                            <label for="canalSlack">
+                                Nome do canal no Slack
+                            </label>
+
+                            <input
+                                type="text"
+                                class="campo-canal"
+                                id="canalSlack"
+                                name="canal"
+                                placeholder="Ex.: #notificacoes"
+                                maxlength="100"
+                                aria-describedby="descricaoCanal"
+                                required
+                                disabled
+                            >
+                        </p>
+
+                        <p id="descricaoCanal">
+                            Informe o nome do canal associado ao webhook
+                            configurado para o projeto.
+                        </p>
+
                         <label class="opcao-notificacao"
                                for="notificacaoAtiva">
-                            <input type="checkbox"
-                                   id="notificacaoAtiva"
-                                   disabled>
+                            <input
+                                type="checkbox"
+                                id="notificacaoAtiva"
+                                disabled
+                            >
                             Ativar aviso após a execução do Java
                         </label>
 
                         <p>
-                            O resumo informa o resultado da verificação
-                            ou da importação, inclusive quando não houver
-                            novas cotações.
+                            O resumo informa o resultado da verificação,
+                            inclusive quando não houver novas cotações.
                         </p>
 
                         <p>
@@ -127,16 +177,20 @@
                             dos outros usuários.
                         </p>
 
-                        <button class="acao-notificacao"
-                                id="salvarNotificacoes"
-                                type="submit"
-                                disabled>
+                        <button
+                            class="acao-notificacao"
+                            id="salvarNotificacoes"
+                            type="submit"
+                            disabled
+                        >
                             Salvar configuração
                         </button>
 
-                        <p id="statusNotificacoes"
-                           role="status"
-                           aria-live="polite">
+                        <p
+                            id="statusNotificacoes"
+                            role="status"
+                            aria-live="polite"
+                        >
                             Carregando configuração...
                         </p>
                     </form>
@@ -149,10 +203,12 @@
                         Escreva uma mensagem personalizada para o canal.
                     </p>
 
-                    <a id="abrirFormulario"
-                       class="acao-notificacao"
-                       target="_blank"
-                       rel="noopener noreferrer">
+                    <a
+                        id="abrirFormulario"
+                        class="acao-notificacao"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Abrir formulário de envio
                     </a>
                 </section>
@@ -160,4 +216,5 @@
         </main>
     </div>
 </body>
+
 </html>
