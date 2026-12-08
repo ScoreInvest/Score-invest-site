@@ -104,44 +104,45 @@
                     </div>
 
                     <div class="data">
-                        <span>30 de dezembro de 2020</span>
+                        <span>Últimos 5 pregões disponíveis na base</span>
                     </div>
                 </section>
 
                 <section class="indicadores">
-
                     <div class="card">
-                        <p class="card-titulo">Valor da carteira</p>
-                        <h2>R$ 125.480,32</h2>
-                        <p class="positivo">+8,42% no último mês</p>
+                        <p class="card-titulo">Ativos com sinal</p>
+                        <h2 id="totalSinais">—</h2>
+                        <p>Na watchlist do período</p>
                     </div>
 
                     <div class="card">
-                        <p class="card-titulo">Ativos em alta</p>
-                        <h2>8</h2>
-                        <p class="positivo">de 13 ações</p>
+                        <p class="card-titulo">Golden Cross</p>
+                        <h2 id="totalGolden">—</h2>
+                        <p class="positivo">Cruzamento da MM7 acima da MM21</p>
                     </div>
 
                     <div class="card">
-                        <p class="card-titulo">Ativos em baixa</p>
-                        <h2>5</h2>
-                        <p class="negativo">de 13 ações</p>
+                        <p class="card-titulo">Death Cross</p>
+                        <h2 id="totalDeath">—</h2>
+                        <p class="negativo">Cruzamento da MM7 abaixo da MM21</p>
                     </div>
 
                     <div class="card">
-                        <p class="card-titulo">Ativos próximos da mínima</p>
-                        <h2>2</h2>
-                        <p class="negativo">Nos últimos 30 dias</p>
+                        <p class="card-titulo">Sinal mais recente</p>
+                        <h2 id="ultimoSinal" style="font-size: 22px;">—</h2>
+                        <p>Data do sinal na watchlist</p>
                     </div>
-
                 </section>
 
-                <section class="graficos">
+                <p id="statusDashboard" role="status" aria-live="polite">
+                    Carregando indicadores...
+                </p>
 
+                <section class="graficos">
                     <div class="painel desempenho">
                         <div class="painel-cabecalho">
-                            <h3>Desempenho dos Ativos</h3>
-                            <p>Valorização do ativo nos últimos 30 dias</p>
+                            <h3>Ativos por data do sinal</h3>
+                            <p>Último cruzamento de cada ativo listado</p>
                         </div>
 
                         <div class="grafico-barras">
@@ -151,24 +152,15 @@
 
                     <div class="painel distribuicao">
                         <div class="painel-cabecalho">
-                            <h3>Distribuição da Carteira</h3>
-                            <p>Participação de cada ativo no total investido</p>
+                            <h3>Distribuição dos sinais</h3>
+                            <p>Quantidade de ativos por tipo de cruzamento</p>
                         </div>
 
                         <div class="grafico-pizza">
                             <canvas id="graficoRosca"></canvas>
                         </div>
-
-                        <div class="total-carteira">
-                            <span>Total investido</span>
-                            <strong>R$ 125.480,32</strong>
-                        </div>
                     </div>
-
                 </section>
-
-            </div>
-
         </main>
 
     </div>

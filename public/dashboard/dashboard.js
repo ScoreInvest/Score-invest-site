@@ -1,286 +1,184 @@
-
-const coresAtivos = [
-    '#18c990',
-    '#078cf0',
-    '#6746c8',
-    '#f6b800',
-    '#19a4b8',
-    '#506b91',
-    '#9aaec6'
-];
-
-const nomesAtivos = [
-    'PETR4',
-    'VALE3',
-    'ITUB4',
-    'BBAS3',
-    'WEGE3',
-    'BBDC4',
-    'SUZB3',
-    'PRIO3',
-    'RADL3',
-    'VIVT3',
-    'CPLE6',
-    'EGIE3',
-    'MGLU3'
-];
-
-const variacoes = [
-    12.6,
-    8.9,
-    6.8,
-    6.3,
-    4.8,
-    3.7,
-    2.7,
-    2.2,
-    -2.7,
-    -3.2,
-    -4.1,
-    -6.8,
-    -8.5
-];
-
-const ctxBarras = document.getElementById('graficoBarras');
-
-if (ctxBarras) {
-    new Chart(ctxBarras, {
-        type: 'bar',
-
-        data: {
-            labels: nomesAtivos,
-
-            datasets: [{
-                label: 'Variação nos últimos 30 dias',
-                data: variacoes,
-
-                backgroundColor: function (context) {
-                    return context.raw >= 0
-                        ? '#20b875'
-                        : '#e65360';
-                },
-
-                borderRadius: 2,
-                borderSkipped: false,
-                barPercentage: 0.7,
-                categoryPercentage: 0.8
-            }]
-        },
-
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-
-            plugins: {
-                legend: {
-                    display: false
-                },
-
-                tooltip: {
-                    callbacks: {
-                        label: function (context) {
-                            const valor = context.raw;
-
-                            return 'Variação: ' +
-                                (valor > 0 ? '+' : '') +
-                                valor.toLocaleString('pt-BR', {
-                                    minimumFractionDigits: 1,
-                                    maximumFractionDigits: 1
-                                }) + '%';
-                        }
-                    }
-                }
-            },
-
-            scales: {
-                x: {
-                    grid: {
-                        display: false
-                    },
-
-                    ticks: {
-                        color: '#a0aaa8',
-                        maxRotation: 45,
-                        minRotation: 45,
-                        autoSkip: false,
-
-                        font: {
-                            size: 10
-                        }
-                    },
-
-                    border: {
-                        color: '#303a38'
-                    }
-                },
-
-                y: {
-                    min: -10,
-                    max: 15,
-
-                    ticks: {
-                        stepSize: 5,
-                        color: '#a0aaa8',
-
-                        callback: function (valor) {
-                            return valor + '%';
-                        }
-                    },
-
-                    grid: {
-                        color: '#222a2c'
-                    },
-
-                    border: {
-                        color: '#303a38'
-                    }
-                }
-            }
-        }
-    });
-}
-
-const ctxRosca = document.getElementById('graficoRosca');
-
-if (ctxRosca) {
-    new Chart(ctxRosca, {
-        type: 'doughnut',
-
-        data: {
-            labels: [
-                'PETR4',
-                'VALE3',
-                'ITUB4',
-                'BBAS3',
-                'WEGE3',
-                'ABEV3',
-                'Outros'
-            ],
-
-            datasets: [{
-                data: [
-                    24.78,
-                    18.00,
-                    12.00,
-                    10.00,
-                    8.00,
-                    7.22,
-                    20.00
-                ],
-
-                backgroundColor: coresAtivos,
-                borderWidth: 2,
-                borderColor: '#101719',
-                hoverOffset: 4
-            }]
-        },
-
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '48%',
-
-            plugins: {
-                legend: {
-                    position: 'right',
-
-                    labels: {
-                        color: '#a0aaa8',
-                        padding: 12,
-                        boxWidth: 9,
-                        boxHeight: 9,
-                        usePointStyle: true,
-                        pointStyle: 'circle',
-
-                        font: {
-                            size: 11
-                        }
-                    }
-                },
-
-                tooltip: {
-                    callbacks: {
-                        label: function (context) {
-                            return context.label + ': ' +
-                                context.raw.toLocaleString('pt-BR', {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2
-                                }) + '%';
-                        }
-                    }
-                }
-            }
-        },
-
-        plugins: [{
-            id: 'rotulosRosca',
-
-            afterDatasetsDraw: function (chart) {
-                const ctx = chart.ctx;
-
-                chart.getDatasetMeta(0).data.forEach(function (arco, i) {
-                    const valor = chart.data.datasets[0].data[i];
-                    const posicao = arco.tooltipPosition();
-
-                    ctx.save();
-                    ctx.fillStyle = '#f4f6f5';
-                    ctx.font = 'bold 10px Arial';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-
-                    ctx.fillText(
-                        valor.toLocaleString('pt-BR') + '%',
-                        posicao.x,
-                        posicao.y
-                    );
-
-                    ctx.restore();
-                });
-            }
-        }]
-    });
-}
-
-const botaoPerfil = document.getElementById('botaoPerfil');
-const menuPerfil = document.getElementById('menuPerfil');
-
-const botaoCodigoCliente = document.getElementById('botaoCodigoCliente');
-const formularioCliente = document.getElementById('formularioCliente');
+const botaoPerfil = document.getElementById("botaoPerfil");
+const menuPerfil = document.getElementById("menuPerfil");
 
 if (botaoPerfil && menuPerfil) {
-    botaoPerfil.addEventListener('click', function () {
+    botaoPerfil.addEventListener("click", function () {
         menuPerfil.hidden = !menuPerfil.hidden;
 
         botaoPerfil.setAttribute(
-            'aria-expanded',
+            "aria-expanded",
             String(!menuPerfil.hidden)
         );
     });
-}
 
-if (botaoCodigoCliente && formularioCliente) {
-    botaoCodigoCliente.addEventListener('click', function () {
-        formularioCliente.hidden = !formularioCliente.hidden;
-
-        botaoCodigoCliente.setAttribute(
-            'aria-expanded',
-            String(!formularioCliente.hidden)
-        );
-    });
-}
-
-if (formularioCliente) {
-    formularioCliente.addEventListener('submit', function (event) {
-        event.preventDefault();
-
-        const codigo = document.getElementById('codigoCliente').value.trim();
-
-        if (codigo === '001') {
-            window.location.href = 'dashboard-cliente-1.html';
-        } else if (codigo === '002') {
-            window.location.href = 'dashboard-cliente-2.html';
-        } else {
-            alert('Código do cliente inválido!');
+    document.addEventListener("click", function (evento) {
+        if (
+            !menuPerfil.contains(evento.target)
+            && !botaoPerfil.contains(evento.target)
+        ) {
+            menuPerfil.hidden = true;
+            botaoPerfil.setAttribute("aria-expanded", "false");
         }
     });
 }
+
+async function carregarDashboard() {
+    const status = document.getElementById("statusDashboard");
+
+    try {
+        const resposta = await fetch("/ativos/watchlist", {
+            cache: "no-store"
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro HTTP " + resposta.status);
+        }
+
+        const ativos = await resposta.json();
+
+        if (!Array.isArray(ativos)) {
+            throw new Error(
+                "Formato inesperado na resposta da watchlist."
+            );
+        }
+
+        const golden = ativos.filter(
+            ativo => ativo.sinal === "GOLDEN_CROSS"
+        ).length;
+
+        const death = ativos.filter(
+            ativo => ativo.sinal === "DEATH_CROSS"
+        ).length;
+
+        const datas = [
+            ...new Set(ativos.map(ativo => ativo.data_sinal))
+        ].sort(function (a, b) {
+            const dataA = a.split("/").reverse().join("-");
+            const dataB = b.split("/").reverse().join("-");
+
+            return dataA.localeCompare(dataB);
+        });
+
+        document.getElementById("totalSinais").textContent =
+            ativos.length;
+
+        document.getElementById("totalGolden").textContent =
+            golden;
+
+        document.getElementById("totalDeath").textContent =
+            death;
+
+        document.getElementById("ultimoSinal").textContent =
+            datas.length ? datas[datas.length - 1] : "—";
+
+        if (ativos.length === 0) {
+            status.textContent =
+                "Nenhum ativo com cruzamento nos últimos "
+                + "5 pregões disponíveis.";
+
+            return;
+        }
+
+        status.textContent =
+            "Último cruzamento de cada ativo nos últimos "
+            + "5 pregões disponíveis na base.";
+
+        if (typeof Chart === "undefined") {
+            status.textContent +=
+                " A biblioteca dos gráficos não carregou.";
+
+            return;
+        }
+
+        function contarPorData(sinal) {
+            return datas.map(function (data) {
+                return ativos.filter(function (ativo) {
+                    return ativo.data_sinal === data
+                        && ativo.sinal === sinal;
+                }).length;
+            });
+        }
+
+        const legenda = {
+            labels: {
+                color: "#a0aaa8"
+            }
+        };
+
+        new Chart(document.getElementById("graficoBarras"), {
+            type: "bar",
+            data: {
+                labels: datas,
+                datasets: [
+                    {
+                        label: "Golden Cross",
+                        data: contarPorData("GOLDEN_CROSS"),
+                        backgroundColor: "#20b875"
+                    },
+                    {
+                        label: "Death Cross",
+                        data: contarPorData("DEATH_CROSS"),
+                        backgroundColor: "#e65360"
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: legenda
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            color: "#a0aaa8"
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0,
+                            color: "#a0aaa8"
+                        },
+                        grid: {
+                            color: "#303a38"
+                        }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById("graficoRosca"), {
+            type: "doughnut",
+            data: {
+                labels: ["Golden Cross", "Death Cross"],
+                datasets: [
+                    {
+                        label: "Ativos",
+                        data: [golden, death],
+                        backgroundColor: ["#20b875", "#e65360"],
+                        borderColor: "#101719",
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: "60%",
+                plugins: {
+                    legend: legenda
+                }
+            }
+        });
+
+    } catch (erro) {
+        console.error("Erro na dashboard:", erro);
+
+        status.textContent =
+            "Não foi possível carregar a dashboard. "
+            + "Atualize a página para tentar novamente.";
+    }
+}
+
+carregarDashboard();
