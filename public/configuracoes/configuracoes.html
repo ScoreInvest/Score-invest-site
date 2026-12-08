@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ScoreInvest — Notificações</title>
+
+    <link rel="stylesheet" href="../shared/style.css">
+    <script src="../shared/auth.js" defer></script>
+    <script src="configuracoes.js" defer></script>
+
+    <style>
+        .pagina-notificacoes {
+            max-width: 760px;
+            padding: 28px;
+            margin: auto;
+        }
+
+        .bloco-notificacao {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .bloco-notificacao p {
+            color: var(--texto-secundario);
+            line-height: 1.6;
+            margin: 14px 0;
+        }
+
+        .opcao-notificacao {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .opcao-notificacao input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--verde);
+        }
+
+        .acao-notificacao {
+            display: inline-block;
+            padding: 12px 18px;
+            margin-top: 12px;
+            background: var(--verde);
+            color: #102219;
+            border: 0;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .acao-notificacao:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topo">
+        <div class="logo">
+            <img src="../img/logo-scoreinvest.png" alt="ScoreInvest">
+            <h2>Score<span>Invest</span></h2>
+        </div>
+
+        <div class="usuario">
+            <span data-nome-usuario></span>
+            <button type="button" class="opcao-perfil" data-sair>
+                Sair
+            </button>
+        </div>
+    </header>
+
+    <div class="estrutura">
+        <aside class="sidebar">
+            <nav>
+                <a class="menu-item"
+                   href="../dashboard/dashboard.html">
+                    Análise de Ativos
+                </a>
+
+                <a class="menu-item" href="../ativos/ativos.html">
+                    Watchlist
+                </a>
+
+                <a class="menu-item ativo"
+                   href="configuracoes.html">
+                    Notificações
+                </a>
+            </nav>
+        </aside>
+
+        <main class="conteudo">
+            <div class="pagina-notificacoes">
+                <h1>Central de notificações</h1>
+
+                <section class="bloco-notificacao">
+                    <h2>Avisos automáticos</h2>
+
+                    <form id="formNotificacoes">
+                        <label class="opcao-notificacao"
+                               for="notificacaoAtiva">
+                            <input type="checkbox"
+                                   id="notificacaoAtiva"
+                                   disabled>
+                            Ativar aviso após a execução do Java
+                        </label>
+
+                        <p>
+                            O resumo informa o resultado da verificação
+                            ou da importação, inclusive quando não houver
+                            novas cotações.
+                        </p>
+
+                        <p>
+                            As mensagens chegam ao canal compartilhado.
+                            Será enviado um resumo por execução quando
+                            houver alguma configuração ativa.
+                            Desativar sua opção mantém as configurações
+                            dos outros usuários.
+                        </p>
+
+                        <button class="acao-notificacao"
+                                id="salvarNotificacoes"
+                                type="submit"
+                                disabled>
+                            Salvar configuração
+                        </button>
+
+                        <p id="statusNotificacoes"
+                           role="status"
+                           aria-live="polite">
+                            Carregando configuração...
+                        </p>
+                    </form>
+                </section>
+
+                <section class="bloco-notificacao">
+                    <h2>Mensagem manual</h2>
+
+                    <p>
+                        Escreva uma mensagem personalizada para o canal.
+                    </p>
+
+                    <a id="abrirFormulario"
+                       class="acao-notificacao"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Abrir formulário de envio
+                    </a>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

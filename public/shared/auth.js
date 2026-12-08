@@ -29,7 +29,8 @@
             "EMAIL_USUARIO",
             "EMPRESA_ID",
             "ROLE_USUARIO",
-            "PERMISSOES_USUARIO"
+            "PERMISSOES_USUARIO",
+            "TOKEN_ACESSO"
         ].forEach(function (chave) {
             localStorage.removeItem(chave);
         });

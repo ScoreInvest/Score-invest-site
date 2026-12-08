@@ -38,6 +38,7 @@ app.use("/ativos", ativosRouter);
 app.use("/empresas", empresasRouter);
 app.use("/funcionarios", funcionariosRouter);
 app.use("/perfis", require("./src/routes/perfis"));
+app.use("/notificacoes", require("./src/routes/notificacoes"));
 
 app.listen(PORTA_APP, function () {
     console.log(`
