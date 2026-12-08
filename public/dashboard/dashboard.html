@@ -32,24 +32,6 @@
                 </button>
 
                 <div class="menu-perfil" id="menuPerfil" hidden>
-
-                    <button type="button" class="opcao-perfil" id="botaoCodigoCliente" aria-expanded="false"
-                        aria-controls="formularioCliente">
-                        <span class="opcao-icone">▤</span>
-                        Código do cliente
-                        <span class="seta-menu">›</span>
-                    </button>
-
-                    <form class="formulario-cliente" id="formularioCliente" hidden>
-                        <label for="codigoCliente">Código do cliente</label>
-
-                        <input type="text" id="codigoCliente" placeholder="Digite o código" autocomplete="off" required>
-
-                        <button type="submit" class="botao-acessar">
-                            Acessar dashboard
-                        </button>
-                    </form>
-
                     <a href="../configuracoes/index.html" class="opcao-perfil">
                         <span class="opcao-icone">⚙</span>
                         Configurações
@@ -150,8 +132,11 @@
 
                     <div class="painel distribuicao">
                         <div class="painel-cabecalho">
-                            <h3>Distribuição dos sinais</h3>
-                            <p>Quantidade de ativos por tipo de cruzamento</p>
+                            <h3>Top 10 Golden Cross</h3>
+                            <p>
+                                Maior afastamento percentual da MM7 sobre a MM21,
+                                na data do sinal.
+                            </p>
                         </div>
 
                         <div class="grafico-pizza">
