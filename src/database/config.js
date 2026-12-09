@@ -1,10 +1,19 @@
 var mysql = require("mysql2");
+var fs = require("fs");
+
 var mySqlConfig = {
     host: process.env.DB_HOST,
     database: process.env.DB_DATABASE,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    port: process.env.DB_PORT
+    port: process.env.DB_PORT,
+
+    serverPublicKey: process.env.DB_SERVER_PUBLIC_KEY_FILE
+        ? fs.readFileSync(
+            process.env.DB_SERVER_PUBLIC_KEY_FILE,
+            "utf8"
+        )
+        : undefined
 };
 function conectar() {
     if (!["producao", "desenvolvimento"].includes(process.env.AMBIENTE_PROCESSO)) {
