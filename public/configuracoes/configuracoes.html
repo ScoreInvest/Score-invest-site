@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -5,12 +6,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>ScoreInvest — Notificações</title>
+    <title>ScoreInvest — Configurações</title>
 
     <link rel="stylesheet" href="../shared/style.css">
 
     <script src="../shared/auth.js" defer></script>
     <script src="configuracoes.js" defer></script>
+    <script src="perfis.js" defer></script>
 
     <style>
         .pagina-notificacoes {
@@ -85,10 +87,25 @@
             opacity: 0.5;
             cursor: wait;
         }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        #secaoPerfis hr {
+            border: 0;
+            border-top: 1px solid var(--borda);
+            margin: 24px 0;
+        }
+
+        #listaPerfis p {
+            overflow-wrap: anywhere;
+        }
     </style>
 </head>
 
 <body>
+
     <header class="topo">
         <div class="logo">
             <img src="../img/logo-scoreinvest.png" alt="ScoreInvest">
@@ -105,6 +122,7 @@
     </header>
 
     <div class="estrutura">
+
         <aside class="sidebar">
             <nav>
                 <a class="menu-item"
@@ -112,25 +130,32 @@
                     Análise de Ativos
                 </a>
 
-                <a class="menu-item" href="../ativos/ativos.html">
+                <a class="menu-item"
+                   href="../ativos/ativos.html">
                     Watchlist
                 </a>
 
                 <a class="menu-item ativo"
                    href="configuracoes.html">
-                    Notificações
+                    Configurações
                 </a>
             </nav>
         </aside>
 
         <main class="conteudo">
+
             <div class="pagina-notificacoes">
-                <h1>Central de notificações</h1>
+
+                <h1>Central de configurações</h1>
+
+                <!-- Notificações automáticas -->
 
                 <section class="bloco-notificacao">
+
                     <h2>Avisos automáticos</h2>
 
                     <form id="formNotificacoes">
+
                         <p>
                             <label for="canalSlack">
                                 Nome do canal no Slack
@@ -156,12 +181,15 @@
 
                         <label class="opcao-notificacao"
                                for="notificacaoAtiva">
+
                             <input
                                 type="checkbox"
                                 id="notificacaoAtiva"
                                 disabled
                             >
+
                             Ativar aviso após a execução do Java
+
                         </label>
 
                         <p>
@@ -193,10 +221,15 @@
                         >
                             Carregando configuração...
                         </p>
+
                     </form>
+
                 </section>
 
+                <!-- Mensagem manual -->
+
                 <section class="bloco-notificacao">
+
                     <h2>Mensagem manual</h2>
 
                     <p>
@@ -211,10 +244,81 @@
                     >
                         Abrir formulário de envio
                     </a>
+
                 </section>
+
+                <!-- CRUD de perfis e permissões -->
+
+                <section
+                    class="bloco-notificacao"
+                    id="secaoPerfis"
+                    hidden
+                >
+
+                    <h2>Gerenciamento de perfis e permissões</h2>
+
+                    <p>
+                        Cadastre e gerencie os perfis de acesso do sistema.
+                    </p>
+
+                    <form id="formPerfil">
+
+                        <label for="nomePerfil">
+                            Nome do perfil
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nomePerfil"
+                            class="campo-canal"
+                            maxlength="50"
+                            placeholder="Digite o nome do perfil"
+                            required
+                        >
+
+                        <p>Selecione as permissões:</p>
+
+                        <div id="listaPermissoes"></div>
+
+                        <button
+                            type="submit"
+                            class="acao-notificacao"
+                            id="salvarPerfil"
+                        >
+                            Cadastrar perfil
+                        </button>
+
+                        <button
+                            type="button"
+                            class="acao-notificacao"
+                            id="cancelarEdicao"
+                            hidden
+                        >
+                            Cancelar
+                        </button>
+
+                    </form>
+
+                    <p
+                        id="statusPerfis"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <hr>
+
+                    <h2>Perfis cadastrados</h2>
+
+                    <div id="listaPerfis"></div>
+
+                </section>
+
             </div>
+
         </main>
+
     </div>
+
 </body>
 
 </html>
