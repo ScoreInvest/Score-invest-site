@@ -812,5 +812,58 @@ nav {
 
 
 [hidden] { display: none !important; }
-#corpo_empresas button, #corpo_funcionarios button.acao, .btn-cancelar, .side [data-sair] { padding: 8px 12px; margin: 3px; border: 1px solid var(--accent); border-radius: 6px; background: transparent; color: var(--accent); cursor: pointer; }
+#corpo_empresas button, #corpo_funcionarios button.acao, .perfil-cadastrado button.acao, .btn-cancelar, .side [data-sair] { padding: 8px 12px; margin: 3px; border: 1px solid var(--accent); border-radius: 6px; background: transparent; color: var(--accent); cursor: pointer; }
 #corpo_empresas button.perigo { color: #e57373; border-color: #e57373; }
+
+.grupo-permissoes {
+    min-width: 0;
+    margin: 16px 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+#listaPermissoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 10px;
+}
+
+#listaPermissoes label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+
+#listaPermissoes input {
+    accent-color: var(--accent);
+}
+
+#painel-perfis hr {
+    margin: 24px 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+#statusPerfis:not(:empty) {
+    margin-top: 12px;
+}
+
+.perfil-cadastrado {
+    margin-top: 12px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+.perfil-cadastrado p {
+    margin: 8px 0;
+    color: var(--text-muted);
+}
+
+.perfil-cadastrado button.perigo {
+    border-color: #eb6975;
+    color: #eb6975;
+}

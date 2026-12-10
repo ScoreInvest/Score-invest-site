@@ -12,7 +12,6 @@
 
     <script src="../shared/auth.js" defer></script>
     <script src="configuracoes.js" defer></script>
-    <script src="perfis.js" defer></script>
 
     <style>
         .pagina-notificacoes {
@@ -88,19 +87,6 @@
             cursor: wait;
         }
 
-        [hidden] {
-            display: none !important;
-        }
-
-        #secaoPerfis hr {
-            border: 0;
-            border-top: 1px solid var(--borda);
-            margin: 24px 0;
-        }
-
-        #listaPerfis p {
-            overflow-wrap: anywhere;
-        }
     </style>
 </head>
 
@@ -223,93 +209,6 @@
                         </p>
 
                     </form>
-
-                </section>
-
-                <!-- Mensagem manual -->
-
-                <section class="bloco-notificacao">
-
-                    <h2>Mensagem manual</h2>
-
-                    <p>
-                        Escreva uma mensagem personalizada para o canal.
-                    </p>
-
-                    <a
-                        id="abrirFormulario"
-                        class="acao-notificacao"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Abrir formulário de envio
-                    </a>
-
-                </section>
-
-                <!-- CRUD de perfis e permissões -->
-
-                <section
-                    class="bloco-notificacao"
-                    id="secaoPerfis"
-                    hidden
-                >
-
-                    <h2>Gerenciamento de perfis e permissões</h2>
-
-                    <p>
-                        Cadastre e gerencie os perfis de acesso do sistema.
-                    </p>
-
-                    <form id="formPerfil">
-
-                        <label for="nomePerfil">
-                            Nome do perfil
-                        </label>
-
-                        <input
-                            type="text"
-                            id="nomePerfil"
-                            class="campo-canal"
-                            maxlength="50"
-                            placeholder="Digite o nome do perfil"
-                            required
-                        >
-
-                        <p>Selecione as permissões:</p>
-
-                        <div id="listaPermissoes"></div>
-
-                        <button
-                            type="submit"
-                            class="acao-notificacao"
-                            id="salvarPerfil"
-                        >
-                            Cadastrar perfil
-                        </button>
-
-                        <button
-                            type="button"
-                            class="acao-notificacao"
-                            id="cancelarEdicao"
-                            hidden
-                        >
-                            Cancelar
-                        </button>
-
-                    </form>
-
-                    <p
-                        id="statusPerfis"
-                        role="status"
-                        aria-live="polite"
-                    ></p>
-
-                    <hr>
-
-                    <h2>Perfis cadastrados</h2>
-
-                    <div id="listaPerfis"></div>
 
                 </section>
 

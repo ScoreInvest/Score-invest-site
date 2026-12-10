@@ -6,7 +6,6 @@
         return;
     }
 
-    const secao = document.getElementById("secaoPerfis");
     const formulario = document.getElementById("formPerfil");
     const nome = document.getElementById("nomePerfil");
     const listaPermissoes = document.getElementById("listaPermissoes");
@@ -55,7 +54,6 @@
         permissoes.forEach(function (permissao) {
 
             const label = document.createElement("label");
-            label.className = "opcao-notificacao";
 
             const checkbox = document.createElement("input");
 
@@ -80,7 +78,7 @@
         perfis.forEach(function (perfil) {
 
             const bloco = document.createElement("div");
-            bloco.className = "bloco-notificacao";
+            bloco.className = "perfil-cadastrado";
 
             const titulo = document.createElement("h3");
             titulo.textContent = perfil.nome;
@@ -103,7 +101,8 @@
             } else {
 
                 const editar = document.createElement("button");
-                editar.className = "acao-notificacao";
+                editar.type = "button";
+                editar.className = "acao";
                 editar.textContent = "Editar";
 
                 editar.onclick = function () {
@@ -111,9 +110,9 @@
                 };
 
                 const excluir = document.createElement("button");
-                excluir.className = "acao-notificacao";
+                excluir.type = "button";
+                excluir.className = "acao perigo";
                 excluir.textContent = "Excluir";
-                excluir.style.marginLeft = "10px";
 
                 excluir.onclick = function () {
                     excluirPerfil(perfil);
@@ -235,11 +234,10 @@
             await carregarPermissoes();
             await carregarPerfis();
 
-            secao.hidden = false;
+            salvar.disabled = false;
+            status.textContent = "";
 
         } catch (erro) {
-
-            secao.hidden = false;
             formulario.hidden = true;
             status.textContent = erro.message;
         }

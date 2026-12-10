@@ -28,7 +28,7 @@
             <div class="perfil-container">
                 <button type="button" class="perfil-icone" id="botaoPerfil" aria-label="Abrir menu do perfil"
                     aria-expanded="false" aria-controls="menuPerfil" data-inicial-usuario>
-                    C
+                    A
                 </button>
 
                 <div class="menu-perfil" id="menuPerfil" hidden>
@@ -67,8 +67,10 @@
                     Ativos
                 </a>
 
-                <a href="http://54.91.9.80:8000/" class="menu-item" target="_blank" rel="noopener noreferrer">
+                <a id="linkSlack" class="menu-item menu-slack" target="_blank" rel="noopener noreferrer">
+                    <span class="menu-icone" aria-hidden="true">#</span>
                     Enviar mensagem ao Slack
+                    <span class="menu-externo" aria-hidden="true">↗</span>
                 </a>
             </nav>
         </aside>
@@ -131,7 +133,7 @@
                     </div>
 
                     <div class="painel distribuicao">
-                        <div class="painel-cabecalho"><h3>Distribuição dos sinais</h3><p>Quantidade de ativos por tipo de cruzamento</p></div>
+                        <div class="painel-cabecalho"><h3>Distribuição dos sinais</h3><p>Percentual dos ativos por tipo de cruzamento</p></div>
 
                         <div class="grafico-pizza">
                             <canvas id="graficoRosca"></canvas>

@@ -255,6 +255,28 @@ body {
     font-size: 20px;
 }
 
+.menu-slack {
+    gap: 8px;
+    background-color: #10291d;
+    border: 1px solid #245b3a;
+    border-radius: 6px;
+    color: var(--verde);
+    font-weight: 600;
+}
+
+.menu-slack:hover {
+    background-color: #193b29;
+}
+
+.menu-slack:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
+}
+
+.menu-externo {
+    margin-left: auto;
+}
+
 .conteudo {
     flex: 1;
     min-width: 0;
@@ -472,6 +494,10 @@ body {
 
     .menu-icone {
         font-size: 20px;
+    }
+
+    .menu-externo {
+        display: none;
     }
 
     .conteudo {

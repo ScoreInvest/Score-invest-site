@@ -19,7 +19,7 @@
     <script src="../theme.js"></script>
 </head>
 
-<body data-permissoes="MANAGE_ENTERPRISE,MANAGE_USERS">
+<body data-permissoes="MANAGE_ENTERPRISE,MANAGE_USERS" data-perfil-acesso="SCOREINVEST_ADMIN">
 
     <div class="area">
 
@@ -30,8 +30,9 @@
             </a>
 
             <button type="button" class="ativo" data-painel="painel-inicio">Início</button>
-            <button type="button" data-painel="painel-empresa" data-perfil="SCOREINVEST_ADMIN">Empresa</button>
-            <button type="button" data-painel="painel-funcionario" data-perfil="ADMIN,SCOREINVEST_ADMIN">Funcionário</button>
+            <button type="button" data-painel="painel-empresa" data-cadastro-empresa-funcionario data-perfil="SCOREINVEST_ADMIN">Empresa</button>
+            <button type="button" data-painel="painel-funcionario" data-cadastro-empresa-funcionario data-perfil="ADMIN,SCOREINVEST_ADMIN">Funcionário</button>
+            <button type="button" data-painel="painel-perfis" data-perfil="SCOREINVEST_ADMIN">Perfis e permissões</button>
             <a href="../dashboard/dashboard.html" class="link-dash">Ir para a dashboard</a>
             <button type="button" data-sair>Sair</button>
 
@@ -67,26 +68,33 @@
                 <p class="sub">Aqui você cadastra o que o sistema precisa para funcionar. Siga a ordem abaixo e depois acompanhe tudo na dashboard.</p>
 
                 <ol class="passos">
-                    <li data-perfil="SCOREINVEST_ADMIN">
+                    <li data-perfil="SCOREINVEST_ADMIN" data-cadastro-empresa-funcionario>
                         <div>
                             <h3>Empresa</h3>
                             <p>Gerencie os dados da sua empresa.</p>
                         </div>
                         <button type="button" class="link-painel" data-painel="painel-empresa">Cadastrar</button>
                     </li>
-                    <li data-perfil="ADMIN,SCOREINVEST_ADMIN">
+                    <li data-perfil="ADMIN,SCOREINVEST_ADMIN" data-cadastro-empresa-funcionario>
                         <div>
                             <h3>Funcionário</h3>
                             <p>Gerencie os funcionários conforme seu perfil.</p>
                         </div>
                         <button type="button" class="link-painel" data-painel="painel-funcionario">Cadastrar</button>
                     </li>
+                    <li data-perfil="SCOREINVEST_ADMIN">
+                        <div>
+                            <h3>Perfis e permissões</h3>
+                            <p>Gerencie os perfis de acesso do sistema.</p>
+                        </div>
+                        <button type="button" class="link-painel" data-painel="painel-perfis">Gerenciar</button>
+                    </li>
                 </ol>
 
                 <a class="btn-primary-cadastro-login" href="../dashboard/dashboard.html">Ir para a dashboard</a>
             </section>
 
-            <section class="painel" id="painel-empresa" data-perfil="SCOREINVEST_ADMIN">
+            <section class="painel" id="painel-empresa" data-cadastro-empresa-funcionario data-perfil="SCOREINVEST_ADMIN">
                 <h1>Minha empresa</h1>
                 <p class="sub">Consulte ou edite os dados da sua empresa.</p>
 
@@ -125,7 +133,7 @@
                 </table>
             </section>
 
-            <section class="painel" id="painel-funcionario" data-perfil="ADMIN,SCOREINVEST_ADMIN">
+            <section class="painel" id="painel-funcionario" data-cadastro-empresa-funcionario data-perfil="ADMIN,SCOREINVEST_ADMIN">
                 <h1>Cadastrar funcionário</h1>
                 <p class="sub">Gerencie os funcionários da empresa selecionada.</p>
 
@@ -173,12 +181,64 @@
                 </table>
             </section>
 
+            <section class="painel" id="painel-perfis" data-perfil="SCOREINVEST_ADMIN">
+                <h1>Perfis e permissões</h1>
+                <p class="sub">Gerencie os perfis de acesso do sistema.</p>
+
+                <form id="formPerfil">
+
+                    <div class="field">
+                        <label for="nomePerfil">Nome do perfil</label>
+                        <input type="text" id="nomePerfil" maxlength="50"
+                            placeholder="Digite o nome do perfil" required>
+                    </div>
+
+                    <fieldset class="grupo-permissoes">
+                        <legend>Permissões</legend>
+                        <div id="listaPermissoes"></div>
+                    </fieldset>
+
+                    <button
+                        type="submit"
+                        class="btn-primary-cadastro-login"
+                        id="salvarPerfil"
+                        disabled
+                    >
+                        Cadastrar perfil
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-cancelar"
+                        id="cancelarEdicao"
+                        hidden
+                    >
+                        Cancelar
+                    </button>
+
+                </form>
+
+                <p
+                    id="statusPerfis"
+                    role="status"
+                    aria-live="polite"
+                >Carregando perfis...</p>
+
+                <hr>
+
+                <h2>Perfis cadastrados</h2>
+
+                <div id="listaPerfis"></div>
+
+            </section>
+
         </main>
 
     </div>
 
     <script src="../shared/auth.js"></script>
     <script src="area-cadastros.js"></script>
+    <script src="perfis.js"></script>
 
 </body>
 </html>

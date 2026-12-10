@@ -2,22 +2,7 @@ const formulario = document.getElementById("formNotificacoes");
 const ativo = document.getElementById("notificacaoAtiva");
 const botaoSalvar = document.getElementById("salvarNotificacoes");
 const statusNotificacoes = document.getElementById("statusNotificacoes");
-const linkManual = document.getElementById("abrirFormulario");
 const canalSlack = document.getElementById("canalSlack");
-
-// Usa o mesmo endereço do site, alterando a porta para a do Python.
-const enderecoManual = new URL(window.location.href);
-
-const usandoTunel =
-  ["localhost", "127.0.0.1"].includes(enderecoManual.hostname) &&
-  enderecoManual.port === "8081";
-
-enderecoManual.port = usandoTunel ? "8001" : "8000";
-enderecoManual.pathname = "/";
-enderecoManual.search = "";
-enderecoManual.hash = "";
-
-linkManual.href = enderecoManual.href;
 
 async function requisitarConfiguracao(opcoes = {}) {
   const token = localStorage.getItem("TOKEN_ACESSO");

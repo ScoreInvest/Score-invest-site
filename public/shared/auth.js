@@ -55,11 +55,21 @@
 
     if (
         exigidas.length > 0 &&
-        !exigidas.some(temPermissao)
+        !exigidas.some(temPermissao) &&
+        role !== document.body.dataset.perfilAcesso
     ) {
         alert("Seu perfil não tem acesso a esta página.");
         window.location.replace("/index/index.html");
         return;
+    }
+
+    const podeGerenciarCadastro =
+        temPermissao("MANAGE_ENTERPRISE") || temPermissao("MANAGE_USERS");
+
+    if (!podeGerenciarCadastro) {
+        document.querySelectorAll("[data-cadastro-empresa-funcionario]").forEach(function (elemento) {
+            elemento.remove();
+        });
     }
 
     document.querySelectorAll("[data-permissao]").forEach(function (elemento) {
@@ -87,13 +97,13 @@
     });
 
     document.querySelectorAll("[data-inicial-usuario]").forEach(function (elemento) {
-        elemento.textContent = nomeUsuario.charAt(0).toUpperCase() || "?";
+        elemento.textContent = nomeUsuario.trim().charAt(0).toUpperCase() || elemento.textContent.trim() || "?";
     });
 
     document.querySelectorAll("[data-area-cadastros]").forEach(function (elemento) {
         if (
-            (role != "SCOREINVEST_ADMIN" && role != "ADMIN") ||
-            (!temPermissao("MANAGE_ENTERPRISE") && !temPermissao("MANAGE_USERS"))
+            role !== "SCOREINVEST_ADMIN" &&
+            (role !== "ADMIN" || !podeGerenciarCadastro)
         ) {
             elemento.remove();
         }

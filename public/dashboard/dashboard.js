@@ -1,3 +1,17 @@
+// Usa o mesmo endereço do site, alterando a porta para a do Python.
+const enderecoManual = new URL(window.location.href);
+
+const usandoTunel =
+  ["localhost", "127.0.0.1"].includes(enderecoManual.hostname) &&
+  enderecoManual.port === "8081";
+
+enderecoManual.port = usandoTunel ? "8001" : "8000";
+enderecoManual.pathname = "/";
+enderecoManual.search = "";
+enderecoManual.hash = "";
+
+document.getElementById("linkSlack").href = enderecoManual.href;
+
 const botaoPerfil = document.getElementById("botaoPerfil");
 const menuPerfil = document.getElementById("menuPerfil");
 
@@ -73,14 +87,17 @@ async function carregarDashboard() {
       return;
     }
 
-    const legenda = {
-      labels: {
-        color: "#a0aaa8",
-      },
-    };
+    const percentual = new Intl.NumberFormat("pt-BR", {
+      style: "percent",
+      maximumFractionDigits: 2,
+    });
+    const moeda = new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    });
 
     function afastamento(ativo) {
-      return (Number(ativo.mm7) / Number(ativo.mm21) - 1) * 100;
+      return Number(ativo.mm7) / Number(ativo.mm21) - 1;
     }
 
     const topAtivos = ativos
@@ -102,14 +119,9 @@ async function carregarDashboard() {
         labels: topAtivos.map((ativo) => ativo.ticker),
         datasets: [
           {
-            label: "MM7",
-            data: topAtivos.map((ativo) => Number(ativo.mm7)),
+            label: "Diferença entre MM7 e MM21",
+            data: topAtivos.map(afastamento),
             backgroundColor: "#20b875",
-          },
-          {
-            label: "MM21",
-            data: topAtivos.map((ativo) => Number(ativo.mm21)),
-            backgroundColor: "#078cf0",
           },
         ],
       },
@@ -117,11 +129,18 @@ async function carregarDashboard() {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: legenda,
+          legend: { display: false },
           tooltip: {
             callbacks: {
-              afterTitle: (itens) =>
-                "Sinal em " + topAtivos[itens[0].dataIndex].data_sinal,
+              label: (item) => "Diferença: " + percentual.format(item.raw),
+              afterLabel: (item) => {
+                const ativo = topAtivos[item.dataIndex];
+                return [
+                  "MM7: " + moeda.format(Number(ativo.mm7)),
+                  "MM21: " + moeda.format(Number(ativo.mm21)),
+                  "Sinal em " + ativo.data_sinal,
+                ];
+              },
             },
           },
         },
@@ -138,11 +157,12 @@ async function carregarDashboard() {
             beginAtZero: true,
             title: {
               display: true,
-              text: "Preço (R$)",
+              text: "Diferença (%)",
               color: "#a0aaa8",
             },
             ticks: {
               color: "#a0aaa8",
+              callback: (valor) => percentual.format(valor),
             },
             grid: {
               color: "#303a38",
@@ -152,27 +172,40 @@ async function carregarDashboard() {
       },
     });
 
+    const sinais = [golden, death];
+    const totalSinais = golden + death;
+    const tipos = ["Golden Cross", "Death Cross"];
+    const rotulos = tipos.map((tipo, indice) => {
+      const participacao = totalSinais ? percentual.format(sinais[indice] / totalSinais) : "—";
+      return tipo + " (" + participacao + ")";
+    });
+
     new Chart(document.getElementById("graficoRosca"), {
-    type: "doughnut",
-    data: {
-        labels: ["Golden Cross", "Death Cross"],
+      type: "doughnut",
+      data: {
+        labels: rotulos,
         datasets: [{
-            label: "Ativos",
-            data: [golden, death],
-            backgroundColor: ["#20b875", "#e65360"],
-            borderColor: "#101719",
-            borderWidth: 2
-        }]
-    },
-    options: {
+          label: "Ativos",
+          data: sinais,
+          backgroundColor: ["#20b875", "#e65360"],
+          borderColor: "#101719",
+          borderWidth: 2,
+        }],
+      },
+      options: {
         responsive: true,
         maintainAspectRatio: false,
         cutout: "60%",
         plugins: {
-            legend: legenda
-        }
-    }
-});
+          legend: { labels: { color: "#a0aaa8" } },
+          tooltip: {
+            callbacks: {
+              label: (item) => item.raw === 1 ? "1 ativo" : item.raw + " ativos",
+            },
+          },
+        },
+      },
+    });
   } catch (erro) {
     console.error("Erro na dashboard:", erro);
 
