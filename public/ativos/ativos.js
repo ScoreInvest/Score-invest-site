@@ -1,20 +1,5 @@
-
-const botaoPerfil = document.getElementById('botaoPerfil');
-const menuPerfil = document.getElementById('menuPerfil');
-
 const botaoCodigoCliente = document.getElementById('botaoCodigoCliente');
 const formularioCliente = document.getElementById('formularioCliente');
-
-if (botaoPerfil && menuPerfil) {
-    botaoPerfil.addEventListener('click', function () {
-        menuPerfil.hidden = !menuPerfil.hidden;
-
-        botaoPerfil.setAttribute(
-            'aria-expanded',
-            String(!menuPerfil.hidden)
-        );
-    });
-}
 
 if (botaoCodigoCliente && formularioCliente) {
     botaoCodigoCliente.addEventListener('click', function () {
@@ -42,18 +27,6 @@ if (formularioCliente) {
         }
     });
 }
-
-document.addEventListener('click', function (event) {
-    if (
-        menuPerfil &&
-        botaoPerfil &&
-        !menuPerfil.contains(event.target) &&
-        !botaoPerfil.contains(event.target)
-    ) {
-        menuPerfil.hidden = true;
-        botaoPerfil.setAttribute('aria-expanded', 'false');
-    }
-});
 
 function formatarMoeda(valor) {
     if (valor === null || valor === undefined) {

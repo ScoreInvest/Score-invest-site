@@ -815,33 +815,67 @@ nav {
 #corpo_empresas button, #corpo_funcionarios button.acao, .perfil-cadastrado button.acao, .btn-cancelar, .side [data-sair] { padding: 8px 12px; margin: 3px; border: 1px solid var(--accent); border-radius: 6px; background: transparent; color: var(--accent); cursor: pointer; }
 #corpo_empresas button.perigo { color: #e57373; border-color: #e57373; }
 
+#painel-perfis {
+    align-self: flex-start;
+    max-width: 680px;
+    padding: clamp(16px, 4vw, 24px);
+}
+
+#painel-perfis h1,
+#painel-perfis h2 {
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+#painel-perfis .sub,
+#painel-perfis .field {
+    margin-bottom: 12px;
+}
+
 .grupo-permissoes {
     min-width: 0;
-    margin: 16px 0;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+}
+
+.grupo-permissoes legend {
+    padding: 0;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
 }
 
 #listaPermissoes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 #listaPermissoes label {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 8px;
+    min-height: 24px;
     overflow-wrap: anywhere;
+    font-size: 14px;
 }
 
 #listaPermissoes input {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin: 0;
     accent-color: var(--accent);
 }
 
+#painel-perfis .btn-primary-cadastro-login {
+    min-height: 36px;
+    padding-inline: 14px;
+}
+
 #painel-perfis hr {
-    margin: 24px 0;
+    margin: 20px 0;
     border: 0;
     border-top: 1px solid var(--border);
 }
@@ -855,7 +889,13 @@ nav {
     padding: 16px;
     border: 1px solid var(--border);
     border-radius: 6px;
+    background: var(--bg);
     overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.perfil-cadastrado h3 {
+    font-size: 15px;
 }
 
 .perfil-cadastrado p {
@@ -866,4 +906,9 @@ nav {
 .perfil-cadastrado button.perigo {
     border-color: #eb6975;
     color: #eb6975;
+}
+
+:root[data-theme="light"] .perfil-cadastrado button.perigo {
+    border-color: #b52e3e;
+    color: #b52e3e;
 }

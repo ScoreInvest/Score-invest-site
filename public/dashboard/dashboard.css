@@ -6,20 +6,6 @@
     font-family: Arial, sans-serif;
 }
 
-:root {
-    --fundo: #080a0b;
-    --fundo-card: #101719;
-    --fundo-sidebar: #090d0e;
-    --borda: #222a2c;
-
-    --texto: #f4f6f5;
-    --texto-secundario: #a0aaa8;
-
-    --verde: #63ce78;
-    --verde-grafico: #20b875;
-    --vermelho: #e65360;
-}
-
 body {
     min-height: 100vh;
     background-color: var(--fundo);
@@ -141,7 +127,7 @@ body {
 }
 
 .opcao-perfil:hover {
-    background-color: #192321;
+    background-color: var(--superficie-menu-hover);
 }
 
 .opcao-icone {
@@ -193,8 +179,8 @@ body {
 .botao-acessar {
     width: 100%;
     padding: 10px;
-    background-color: #10291d;
-    border: 1px solid #245b3a;
+    background-color: var(--superficie-ativa);
+    border: 1px solid var(--borda-ativa);
     border-radius: 4px;
     color: var(--verde);
     font-size: 13px;
@@ -204,7 +190,7 @@ body {
 }
 
 .botao-acessar:hover {
-    background-color: #193b29;
+    background-color: var(--superficie-ativa-hover);
 }
 
 .estrutura {
@@ -239,12 +225,12 @@ body {
 }
 
 .menu-item:hover {
-    background-color: #141c1b;
+    background-color: var(--superficie-hover);
     color: var(--texto);
 }
 
 .menu-item.ativo {
-    background-color: #10291d;
+    background-color: var(--superficie-ativa);
     color: var(--verde);
 }
 
@@ -253,28 +239,6 @@ body {
     flex-shrink: 0;
     text-align: center;
     font-size: 20px;
-}
-
-.menu-slack {
-    gap: 8px;
-    background-color: #10291d;
-    border: 1px solid #245b3a;
-    border-radius: 6px;
-    color: var(--verde);
-    font-weight: 600;
-}
-
-.menu-slack:hover {
-    background-color: #193b29;
-}
-
-.menu-slack:focus-visible {
-    outline: 2px solid var(--verde);
-    outline-offset: 2px;
-}
-
-.menu-externo {
-    margin-left: auto;
 }
 
 .conteudo {
@@ -388,6 +352,31 @@ body {
     line-height: 1.5;
 }
 
+.ordem-top-ativos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+.ordem-top-ativos select {
+    max-width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+    background: var(--fundo);
+    color: var(--texto);
+    font: inherit;
+}
+
+.ordem-top-ativos select:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
+}
+
 .grafico-barras {
     position: relative;
     width: 100%;
@@ -425,10 +414,6 @@ body {
     text-align: right;
     color: #718078;
     font-size: 11px;
-}
-
-.pagina-dashboard .indicadores .card p.negativo {
-    color: #e65360 !important;
 }
 
 [hidden] {
@@ -494,10 +479,6 @@ body {
 
     .menu-icone {
         font-size: 20px;
-    }
-
-    .menu-externo {
-        display: none;
     }
 
     .conteudo {

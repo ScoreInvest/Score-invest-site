@@ -1,6 +1,6 @@
 (function () {
   var root = document.documentElement;
-  var CHAVE = 'tema';
+  var CHAVE = root.getAttribute('data-theme-key') || 'tema';
 
   function lerSalvo() {
     try { return localStorage.getItem(CHAVE); } catch (e) { return null; }
@@ -15,7 +15,9 @@
     }
   }
 
-  aplicar(lerSalvo() === 'light' ? 'light' : 'dark');
+  var salvo = lerSalvo();
+  var padrao = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  aplicar(salvo === 'light' || salvo === 'dark' ? salvo : padrao);
 
   document.addEventListener('DOMContentLoaded', function () {
     var botao = document.getElementById('themeToggle');

@@ -45,7 +45,7 @@
 }
 
 .watchlist tbody tr:hover {
-    background: #141c1b;
+    background: var(--superficie-hover);
 }
 
 .watchlist .positivo {

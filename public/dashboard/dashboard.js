@@ -1,38 +1,3 @@
-// Usa o mesmo endereço do site, alterando a porta para a do Python.
-const enderecoManual = new URL(window.location.href);
-
-const usandoTunel =
-  ["localhost", "127.0.0.1"].includes(enderecoManual.hostname) &&
-  enderecoManual.port === "8081";
-
-enderecoManual.port = usandoTunel ? "8001" : "8000";
-enderecoManual.pathname = "/";
-enderecoManual.search = "";
-enderecoManual.hash = "";
-
-document.getElementById("linkSlack").href = enderecoManual.href;
-
-const botaoPerfil = document.getElementById("botaoPerfil");
-const menuPerfil = document.getElementById("menuPerfil");
-
-if (botaoPerfil && menuPerfil) {
-  botaoPerfil.addEventListener("click", function () {
-    menuPerfil.hidden = !menuPerfil.hidden;
-
-    botaoPerfil.setAttribute("aria-expanded", String(!menuPerfil.hidden));
-  });
-
-  document.addEventListener("click", function (evento) {
-    if (
-      !menuPerfil.contains(evento.target) &&
-      !botaoPerfil.contains(evento.target)
-    ) {
-      menuPerfil.hidden = true;
-      botaoPerfil.setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
 async function carregarDashboard() {
   const status = document.getElementById("statusDashboard");
 
@@ -87,6 +52,13 @@ async function carregarDashboard() {
       return;
     }
 
+    const tema = getComputedStyle(document.documentElement);
+    const corTexto = tema.getPropertyValue("--texto-secundario").trim();
+    const corGrade = tema.getPropertyValue("--grade-grafico").trim();
+    const corPainel = tema.getPropertyValue("--fundo-card").trim();
+    const corAlta = tema.getPropertyValue("--verde-grafico").trim();
+    const corBaixa = tema.getPropertyValue("--vermelho").trim();
+
     const percentual = new Intl.NumberFormat("pt-BR", {
       style: "percent",
       maximumFractionDigits: 2,
@@ -100,6 +72,7 @@ async function carregarDashboard() {
       return Number(ativo.mm7) / Number(ativo.mm21) - 1;
     }
 
+    const porTicker = (a, b) => a.ticker.localeCompare(b.ticker, "pt-BR");
     const topAtivos = ativos
       .filter(
         (ativo) =>
@@ -110,10 +83,20 @@ async function carregarDashboard() {
           Number.isFinite(Number(ativo.mm21)) &&
           Number(ativo.mm21) > 0,
       )
-      .sort((a, b) => afastamento(b) - afastamento(a))
+      .sort((a, b) => afastamento(b) - afastamento(a) || porTicker(a, b))
       .slice(0, 10);
 
-    new Chart(document.getElementById("graficoBarras"), {
+    const seletorOrdem = document.getElementById("ordemTopAtivos");
+
+    function ordenarAtivos() {
+      const comparar = seletorOrdem.value === "ticker"
+        ? porTicker
+        : (a, b) => afastamento(a) - afastamento(b) || porTicker(a, b);
+      topAtivos.sort(comparar);
+    }
+
+    ordenarAtivos();
+    const graficoBarras = new Chart(document.getElementById("graficoBarras"), {
       type: "bar",
       data: {
         labels: topAtivos.map((ativo) => ativo.ticker),
@@ -121,7 +104,7 @@ async function carregarDashboard() {
           {
             label: "Diferença entre MM7 e MM21",
             data: topAtivos.map(afastamento),
-            backgroundColor: "#20b875",
+            backgroundColor: corAlta,
           },
         ],
       },
@@ -147,10 +130,13 @@ async function carregarDashboard() {
         scales: {
           x: {
             ticks: {
-              color: "#a0aaa8",
+              color: corTexto,
               autoSkip: false,
               minRotation: 45,
               maxRotation: 60,
+            },
+            grid: {
+              color: corGrade,
             },
           },
           y: {
@@ -158,18 +144,26 @@ async function carregarDashboard() {
             title: {
               display: true,
               text: "Diferença (%)",
-              color: "#a0aaa8",
+              color: corTexto,
             },
             ticks: {
-              color: "#a0aaa8",
+              color: corTexto,
               callback: (valor) => percentual.format(valor),
             },
             grid: {
-              color: "#303a38",
+              color: corGrade,
             },
           },
         },
       },
+    });
+
+    seletorOrdem.disabled = topAtivos.length < 2;
+    seletorOrdem.addEventListener("change", function () {
+      ordenarAtivos();
+      graficoBarras.data.labels = topAtivos.map((ativo) => ativo.ticker);
+      graficoBarras.data.datasets[0].data = topAtivos.map(afastamento);
+      graficoBarras.update();
     });
 
     const sinais = [golden, death];
@@ -187,8 +181,8 @@ async function carregarDashboard() {
         datasets: [{
           label: "Ativos",
           data: sinais,
-          backgroundColor: ["#20b875", "#e65360"],
-          borderColor: "#101719",
+          backgroundColor: [corAlta, corBaixa],
+          borderColor: corPainel,
           borderWidth: 2,
         }],
       },
@@ -197,7 +191,7 @@ async function carregarDashboard() {
         maintainAspectRatio: false,
         cutout: "60%",
         plugins: {
-          legend: { labels: { color: "#a0aaa8" } },
+          legend: { labels: { color: corTexto } },
           tooltip: {
             callbacks: {
               label: (item) => item.raw === 1 ? "1 ativo" : item.raw + " ativos",

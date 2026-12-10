@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-theme="light" data-theme-key="tema-interno">
 
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,10 @@
     <title>ScoreInvest - Ativos</title>
     <link rel="stylesheet" href="../shared/style.css">
     <link rel="stylesheet" href="ativos.css">
+    <script src="../theme.js"></script>
     <script src="../shared/auth.js" defer></script>
+    <script src="../shared/menu-perfil.js" defer></script>
+    <script src="../shared/link-slack.js" defer></script>
     <script src="../shared/watchlist-dados.js" defer></script>
     <script src="ativos.js" defer></script>
 </head>
@@ -31,11 +34,20 @@
                 </button>
 
                 <div class="menu-perfil" id="menuPerfil" hidden>
-                    <a href="/configuracoes/configuracoes.html" class="opcao-perfil">
+                    <a href="../configuracoes/configuracoes.html" class="opcao-perfil">
                         <span class="opcao-icone">⚙</span>
                         Configurações
                     </a>
 
+                    <a href="../area-cadastros/area-cadastros.html" class="opcao-perfil" data-area-cadastros>
+                        <span class="opcao-icone">＋</span>
+                        Cadastros
+                    </a>
+
+                    <button type="button" class="opcao-perfil" data-sair>
+                        <span class="opcao-icone">↪</span>
+                        Sair
+                    </button>
                 </div>
             </div>
         </div>
@@ -53,9 +65,15 @@
                     Análise de Ativos
                 </a>
 
-                <a href="../ativos/ativos.html" class="menu-item ativo" data-pagina="watchlist">
+                <a href="../ativos/ativos.html" class="menu-item ativo" data-pagina="watchlist" aria-current="page">
                     <span class="menu-icone">↗</span>
                     Ativos
+                </a>
+
+                <a data-link-slack class="menu-item" target="_blank" rel="noopener noreferrer">
+                    <span class="menu-icone" aria-hidden="true">#</span>
+                    Enviar mensagem ao Slack
+                    <span class="menu-externo" aria-hidden="true">↗</span>
                 </a>
             </nav>
 
